@@ -95,7 +95,7 @@ export function DocumentationPage() {
           <div
             role="group"
             aria-label="Pilih kategori dokumentasi"
-            className="swipe-row -mx-5 mt-4 flex gap-2 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:px-0"
+            className="mt-4 flex flex-wrap gap-2"
           >
             {[ALL, ...categories].map((name) => {
               const active = name === category;
@@ -107,7 +107,7 @@ export function DocumentationPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => update({ kategori: name })}
-                  className={`relative flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 font-body text-[13px] font-semibold transition-colors active:scale-95 ${
+                  className={`relative flex min-h-[44px] grow items-center justify-center gap-2 sm:grow-0 rounded-full border px-4 font-body text-[13px] font-semibold transition-colors active:scale-95 ${
                     active
                       ? 'border-transparent text-[#08090B]'
                       : 'border-white/12 bg-white/[0.035] text-[#D5D5D3] hover:border-[#FF690D]/60'

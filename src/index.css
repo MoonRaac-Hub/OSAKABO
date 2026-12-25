@@ -143,6 +143,28 @@ button {
   mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
 
+/* Nyala api di belakang logo hero */
+.flame-glow {
+  background: radial-gradient(closest-side, rgba(255, 105, 13, 0.55), rgba(255, 105, 13, 0.16) 55%, transparent);
+  animation: halo 3.2s ease-in-out infinite;
+}
+
+.flame-ring {
+  background: conic-gradient(from 0deg, transparent 0 40%, rgba(255, 154, 67, 0.95) 62%, rgba(255, 105, 13, 0.15) 64%, transparent 70%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: spin-ring 7s linear infinite;
+}
+
+.flame-ring-reverse {
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+
+@keyframes spin-ring {
+  to { rotate: 360deg; }
+}
+
 /* Denyut halus di belakang logo */
 .halo {
   position: relative;

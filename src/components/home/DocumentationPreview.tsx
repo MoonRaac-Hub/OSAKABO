@@ -38,7 +38,7 @@ export function DocumentationPreview() {
           </ScrollReveal>
         </div>
 
-        <div className="swipe-row -mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 scroll-px-5 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-12">
           {featured.map((activity, idx) => {
             const spanClass =
               idx === 0
@@ -49,12 +49,12 @@ export function DocumentationPreview() {
                 ? 'lg:col-span-5'
                 : 'lg:col-span-7';
             return (
-              <ScrollReveal key={activity.id} from="zoom" delay={idx * 0.06} className={`w-[82%] shrink-0 snap-start sm:w-auto ${spanClass}`}>
+              <ScrollReveal key={activity.id} from="zoom" delay={idx * 0.06} className={`${idx === 3 ? 'hidden sm:block' : ''} ${spanClass}`}>
                 <Link
                   to={`/dokumentasi/${activity.slug}`}
-                  className="spotlight group block overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111316]/80 transition-colors duration-300 hover:border-[#FF690D]/50"
+                  className="spotlight group flex items-center gap-3 overflow-hidden p-2.5 sm:block sm:p-0 rounded-2xl border border-white/[0.08] bg-[#111316]/80 transition-colors duration-300 hover:border-[#FF690D]/50"
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-[#17191E] via-[#111316] to-[#0B0C0F]">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl sm:aspect-[16/9] sm:h-auto sm:w-full sm:rounded-none bg-gradient-to-br from-[#17191E] via-[#111316] to-[#0B0C0F]">
                     {activity.thumbnailUrl ? (
                       <img
                         src={activity.thumbnailUrl}
@@ -63,16 +63,16 @@ export function DocumentationPreview() {
                         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     ) : (
-                      <div className="flex h-full flex-col justify-between p-6 bg-grain">
+                      <div className="bg-grain flex h-full flex-col items-center justify-center sm:items-start sm:justify-between sm:p-6">
                         <FolderOpen aria-hidden="true" className="h-5 w-5 text-[#FF9A43]" />
-                        <p className="font-body text-xs text-[#A5A5A5]">Belum ada foto sampul</p>
+                        <p className="hidden font-body text-xs text-[#A5A5A5] sm:block">Belum ada foto sampul</p>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 p-5 sm:p-6 border-t border-white/[0.06]">
+                  <div className="flex min-w-0 flex-1 items-center justify-between gap-3 pr-1 sm:gap-4 sm:border-t sm:border-white/[0.06] sm:p-6">
                     <div className="min-w-0">
-                      <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43] truncate">
+                      <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43] line-clamp-2 sm:line-clamp-1">
                         {activity.title}
                       </h3>
                       <p className="mt-1 font-body text-xs text-[#A5A5A5]">

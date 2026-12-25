@@ -109,7 +109,7 @@ export function ContactSection() {
                       <p className="font-body text-[11px] font-semibold tracking-[0.2em] uppercase text-[#A5A5A5]">
                         {data.platform}
                       </p>
-                      <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43] break-all sm:break-normal">
+                      <h3 className="mt-1 font-display text-[15px] min-[400px]:text-lg sm:text-2xl font-bold tracking-[-0.02em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43] break-all sm:break-normal">
                         {data.handle}
                       </h3>
                       <p className="mt-2 max-w-xl font-body text-sm leading-relaxed text-[#A5A5A5]">

@@ -11,7 +11,7 @@ const arrowClass =
 /** Pengurus ditampilkan mendatar; digeser dengan jari atau tombol panah. */
 export function MemberCarousel({ members, label }: { members: MemberItem[]; label: string }) {
   const trackRef = useRef<HTMLUListElement>(null);
-  const [position, setPosition] = useState({ index: 0, scrollable: false, atEnd: false });
+  const [position, setPosition] = useState({ index: 0, perView: 1, scrollable: false, atEnd: false });
 
   const step = () => {
     const items = trackRef.current?.children;
@@ -25,8 +25,10 @@ export function MemberCarousel({ members, label }: { members: MemberItem[]; labe
     const update = () => {
       const max = track.scrollWidth - track.clientWidth;
       const atEnd = track.scrollLeft >= max - 4;
+      const distance = step();
       setPosition({
-        index: atEnd && max > 4 ? members.length - 1 : Math.round(track.scrollLeft / step()),
+        index: Math.round(track.scrollLeft / distance),
+        perView: Math.max(1, Math.round(track.clientWidth / distance)),
         scrollable: max > 4,
         atEnd,
       });
@@ -41,7 +43,7 @@ export function MemberCarousel({ members, label }: { members: MemberItem[]; labe
   }, [members.length]);
 
   const move = (direction: number) =>
-    trackRef.current?.scrollBy({ left: direction * step(), behavior: 'smooth' });
+    trackRef.current?.scrollBy({ left: direction * position.perView * step(), behavior: 'smooth' });
 
   return (
     <div>
@@ -49,7 +51,7 @@ export function MemberCarousel({ members, label }: { members: MemberItem[]; labe
         ref={trackRef}
         aria-label={label}
         tabIndex={position.scrollable ? 0 : undefined}
-        className="swipe-row relative -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 py-1 scroll-px-5 sm:-mx-8 sm:px-8 sm:scroll-px-8 lg:mx-0 lg:px-0 lg:scroll-px-0"
+        className="swipe-row relative flex snap-x snap-mandatory gap-3 overflow-x-auto py-1"
       >
         {members.map((member, idx) => (
           <motion.li
@@ -57,10 +59,10 @@ export function MemberCarousel({ members, label }: { members: MemberItem[]; labe
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1 + idx * 0.05, duration: 0.4, ease: CINEMATIC_EASE }}
-            className="spotlight group w-[66%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111316] sm:w-[220px] lg:w-[calc((100%-3.75rem)/6)]"
+            className="spotlight group w-[calc((100%-0.75rem)/2)] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111316] sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-3.75rem)/6)]"
           >
             <SilhouetteAvatar src={member.foto} alt={member.nama} slotIndex={idx} />
-            <div className="p-3.5">
+            <div className="p-3">
               <p className="font-display text-sm font-bold leading-snug text-[#F5F5F3]">
                 {member.nama}
               </p>
@@ -84,7 +86,7 @@ export function MemberCarousel({ members, label }: { members: MemberItem[]; labe
           <p className="font-body text-xs text-[#A5A5A5]">
             Geser untuk melihat
             <span className="ml-3 font-display text-sm font-bold tabular-nums text-[#F5F5F3]">
-              {position.index + 1}/{members.length}
+              {position.index + 1}–{Math.min(position.index + position.perView, members.length)} dari {members.length}
             </span>
           </p>
           <div className="flex gap-2">

@@ -46,14 +46,14 @@ export function AboutIntro() {
             </p>
           </ScrollReveal>
 
-          <div className="swipe-row -mx-5 flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto px-5 scroll-px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:col-span-7">
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
             <ScrollReveal
               from="zoom"
               delay={0.08}
-              className="spotlight flex w-[84%] shrink-0 snap-start flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#111316]/75 p-6 sm:w-auto sm:p-8"
+              className="spotlight flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#111316]/75 p-5 sm:p-8"
             >
               <div>
-                <div className="flex items-center justify-between gap-3 mb-6">
+                <div className="flex items-center justify-between gap-3 mb-3 sm:mb-6">
                   <span className="font-body text-[11px] font-semibold tracking-[0.22em] uppercase text-[#FF9A43]">
                     OSIS
                   </span>
@@ -70,13 +70,13 @@ export function AboutIntro() {
                 <h3 className="font-display text-xl font-bold text-[#F5F5F3]">
                   Organisasi Siswa Intra Sekolah
                 </h3>
-                <p className="mt-3 font-body text-sm leading-relaxed text-[#A5A5A5]">
+                <p className="mt-3 hidden font-body text-sm leading-relaxed text-[#A5A5A5] sm:block">
                   Wadah resmi siswa sebagai penggerak kegiatan sekolah, pembinaan
                   karakter, pengembangan minat bakat, dan ruang kolaborasi yang
                   menaungi seluruh elemen siswa melalui Pengurus Inti dan 10 Sekbid.
                 </p>
               </div>
-              <p className="mt-5 font-body text-xs font-medium text-[#FF9A43]">
+              <p className="mt-3 font-body text-xs font-medium text-[#FF9A43] sm:mt-5">
                 Peran utama: Perencanaan &amp; pelaksanaan kegiatan siswa
               </p>
             </ScrollReveal>
@@ -84,10 +84,10 @@ export function AboutIntro() {
             <ScrollReveal
               from="zoom"
               delay={0.14}
-              className="spotlight flex w-[84%] shrink-0 snap-start flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#111316]/75 p-6 sm:w-auto sm:p-8"
+              className="spotlight flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#111316]/75 p-5 sm:p-8"
             >
               <div>
-                <div className="flex items-center justify-between gap-3 mb-6">
+                <div className="flex items-center justify-between gap-3 mb-3 sm:mb-6">
                   <span className="font-body text-[11px] font-semibold tracking-[0.22em] uppercase text-[#FF9A43]">
                     MPK
                   </span>
@@ -104,13 +104,13 @@ export function AboutIntro() {
                 <h3 className="font-display text-xl font-bold text-[#F5F5F3]">
                   Majelis Perwakilan Kelas
                 </h3>
-                <p className="mt-3 font-body text-sm leading-relaxed text-[#A5A5A5]">
+                <p className="mt-3 hidden font-body text-sm leading-relaxed text-[#A5A5A5] sm:block">
                   Organisasi perwakilan siswa yang mengemban fungsi legislasi,
                   penampungan serta penyaluran aspirasi, dan pengawasan terhadap
                   OSIS melalui Pengurus Inti dan 3 Komisi.
                 </p>
               </div>
-              <p className="mt-5 font-body text-xs font-medium text-[#FF9A43]">
+              <p className="mt-3 font-body text-xs font-medium text-[#FF9A43] sm:mt-5">
                 Peran utama: Legislasi, aspirasi &amp; pengawasan OSIS
               </p>
             </ScrollReveal>

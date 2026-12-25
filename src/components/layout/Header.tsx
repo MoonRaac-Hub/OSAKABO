@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { BrandMark } from '../ui/BrandMark';
 import { DesktopNavigation } from './DesktopNavigation';
@@ -9,6 +9,8 @@ interface HeaderProps {
 }
 
 export function Header({ hidden, scrolled }: HeaderProps) {
+  const heroHasBrand = useLocation().pathname === '/' && !scrolled;
+
   return (
     <header
       className={`sticky top-0 z-40 w-full transition-[translate] duration-300 has-[:focus-visible]:translate-y-0 ${
@@ -23,7 +25,13 @@ export function Header({ hidden, scrolled }: HeaderProps) {
               : 'bg-transparent lg:border-white/[0.07] lg:bg-[#14161A]/30'
           }`}
         >
-          <BrandMark />
+          <div
+            className={`transition-opacity duration-300 focus-within:opacity-100 ${
+              heroHasBrand ? 'max-lg:opacity-0' : 'opacity-100'
+            }`}
+          >
+            <BrandMark />
+          </div>
 
           <DesktopNavigation />
 

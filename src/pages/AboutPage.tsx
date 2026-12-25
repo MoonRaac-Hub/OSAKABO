@@ -80,7 +80,7 @@ export function AboutPage() {
       <AboutIntro />
       <VisionMission />
 
-      <ParallaxWord text="KEPENGURUSAN • 2026/2027" />
+      <ParallaxWord text="KEPENGURUSAN" />
 
       <section id="kepengurusan" className="scroll-mt-20 lg:scroll-mt-24">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-24">

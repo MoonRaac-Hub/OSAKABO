@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, Flame } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { SITE_CONFIG } from '../../data/site';
 import { HeroEmbers } from './HeroEmbers';
@@ -20,7 +22,7 @@ export function HeroSection() {
       {/* Refined curved geometric arc + minimal bottom-right warm accent ribbon */}
       <motion.div
         style={{ y: reduce ? 0 : artY }}
-        className="fade-bottom pointer-events-none absolute inset-0 overflow-hidden"
+        className="fade-bottom pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
         aria-hidden="true"
       >
       <svg
@@ -66,26 +68,45 @@ export function HeroSection() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1.0, ease: CINEMATIC_EASE }}
         style={{ y: reduce ? 0 : watermarkY }}
-        className="pointer-events-none select-none absolute -right-3 sm:right-2 lg:right-4 top-1/2 -translate-y-1/2 flex flex-col items-end font-display font-bold italic tracking-[-0.055em] leading-[0.82] text-[#F5F5F3]/[0.035] lg:text-[#F5F5F3]/[0.055]"
+        className="pointer-events-none select-none absolute hidden lg:flex -right-3 sm:right-2 lg:right-4 top-1/2 -translate-y-1/2 flex-col items-end font-display font-bold italic tracking-[-0.055em] leading-[0.82] text-[#F5F5F3]/[0.035] lg:text-[#F5F5F3]/[0.055]"
         aria-hidden="true"
       >
         <span className="text-[clamp(6.8rem,23vw,20rem)]">OSA</span>
         <span className="text-[clamp(6.8rem,23vw,20rem)]">KABO</span>
       </motion.div>
 
-      {/* Main Content */}
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 flex min-h-[calc(100svh-4rem)] flex-col justify-center py-10 sm:py-16 lg:block lg:min-h-0 lg:pt-28 lg:pb-28">
+      {/* Main Content: terpusat di HP, dua kolom di desktop */}
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5.5rem)] max-w-[1320px] flex-col justify-center px-5 pb-6 pt-4 sm:px-8 lg:block lg:min-h-0 lg:px-12 lg:pt-28 lg:pb-28">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Primary typography column */}
-          <div className="lg:col-span-8 min-w-0">
+          <div className="min-w-0 text-center lg:col-span-8 lg:text-left">
+            {/* Logo menyala: pusat perhatian di HP */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, ease: CINEMATIC_EASE }}
+              className="relative mx-auto mb-5 flex aspect-square h-[clamp(6rem,calc(100svh-34rem),14rem)] items-center justify-center lg:hidden"
+            >
+              <span aria-hidden="true" className="flame-glow absolute inset-[-18%] rounded-full" />
+              <span aria-hidden="true" className="flame-ring absolute inset-0 rounded-full" />
+              <span aria-hidden="true" className="flame-ring flame-ring-reverse absolute inset-[9%] rounded-full opacity-50" />
+              <img
+                src="/assets/logos/osakabo-hero.webp"
+                width={340}
+                height={400}
+                alt=""
+                fetchPriority="high"
+                className="relative h-[72%] w-auto drop-shadow-[0_8px_24px_rgba(255,105,13,0.45)]"
+              />
+            </motion.div>
+
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: CINEMATIC_EASE }}
-              className="font-body text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-[#FF9A43] mb-5 sm:mb-6"
+              transition={{ duration: 0.45, delay: 0.1, ease: CINEMATIC_EASE }}
+              className="mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF9A43] sm:text-xs lg:mb-6 lg:tracking-[0.28em]"
             >
               {SITE_CONFIG.shortOrg}
-              <span className="hidden sm:inline text-[#A5A5A5]">
+              <span className="hidden lg:inline text-[#A5A5A5]">
                 {' '}
                 • PERIODE {SITE_CONFIG.period}
               </span>
@@ -94,13 +115,13 @@ export function HeroSection() {
             <motion.h1
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.62, delay: 0.08, ease: CINEMATIC_EASE }}
+              transition={{ duration: 0.62, delay: 0.16, ease: CINEMATIC_EASE }}
               className="display-editorial select-text"
             >
-              <span className="block text-[clamp(3.15rem,11.2vw,6.85rem)] text-[#F5F5F3]">
+              <span className="block text-[clamp(3.4rem,17.5vw,7.5rem)] text-[#F5F5F3] lg:text-[clamp(3.15rem,11.2vw,6.85rem)]">
                 OSAKABO<span className="text-[#FF9A43]">.</span>
               </span>
-              <span className="mt-1 sm:mt-1.5 block text-[clamp(2.35rem,8.4vw,5.45rem)] text-[#FF690D]">
+              <span className="mt-1 block text-[clamp(1.9rem,9.6vw,4.2rem)] text-[#FF690D] sm:mt-1.5 lg:text-[clamp(2.35rem,8.4vw,5.45rem)]">
                 HUB &amp; CONNECT.
               </span>
             </motion.h1>
@@ -108,37 +129,54 @@ export function HeroSection() {
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.2, ease: CINEMATIC_EASE }}
-              className="mt-6 sm:mt-8 max-w-lg font-body text-[15px] sm:text-lg leading-relaxed text-[#F5F5F3]/82"
+              transition={{ duration: 0.55, delay: 0.26, ease: CINEMATIC_EASE }}
+              className="mx-auto mt-4 max-w-[30ch] font-body text-[15px] leading-relaxed text-[#F5F5F3]/82 sm:max-w-lg sm:text-lg lg:mx-0 lg:mt-8"
             >
               {SITE_CONFIG.heroDescription}
             </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.34, ease: CINEMATIC_EASE }}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#FF690D]/40 bg-[#FF690D]/10 px-4 py-2 font-body text-xs font-semibold text-[#F5F5F3] lg:hidden [@media(max-height:680px)]:hidden"
+            >
+              <Flame aria-hidden="true" className="h-3.5 w-3.5 text-[#FF9A43]" />
+              {SITE_CONFIG.theme} • {SITE_CONFIG.period}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.52, delay: 0.42, ease: CINEMATIC_EASE }}
+              className="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-3 lg:hidden"
+            >
+              <Link
+                to="/tentang"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#FF690D] px-4 font-body text-sm font-bold text-[#08090B] shadow-[0_10px_28px_rgba(255,105,13,0.35)] active:scale-95"
+              >
+                Kenali Kami
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/tentang#kepengurusan"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/20 bg-white/[0.05] px-4 font-body text-sm font-semibold text-[#F5F5F3] backdrop-blur-md active:scale-95"
+              >
+                Lihat Pengurus
+              </Link>
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.52, delay: 0.32, ease: CINEMATIC_EASE }}
-              className="mt-9 sm:mt-11 flex flex-wrap items-center gap-6"
+              className="mt-11 hidden flex-wrap items-center gap-6 lg:flex"
             >
               <ActionButton
                 to="/tentang"
                 label="Jelajahi Lebih Lanjut"
                 variant="circle-arrow"
               />
-            </motion.div>
-
-            {/* Mobile-only compact theme indicator */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.42 }}
-              className="mt-12 flex items-center gap-3 lg:hidden"
-            >
-              <span className="h-[2px] w-7 bg-[#FF690D] shrink-0" aria-hidden="true" />
-              <p className="font-body text-[11px] font-medium tracking-[0.16em] uppercase text-[#A5A5A5]">
-                Tema: <span className="text-[#F5F5F3]">{SITE_CONFIG.theme}</span> •{' '}
-                {SITE_CONFIG.period}
-              </p>
             </motion.div>
           </div>
 

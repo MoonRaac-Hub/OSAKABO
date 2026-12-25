@@ -37,7 +37,7 @@ export function HeroEmbers() {
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      embers = Array.from({ length: width < 768 ? 26 : 55 }, () => spawn(true));
+      embers = Array.from({ length: width < 768 ? 44 : 55 }, () => spawn(true));
     };
 
     const draw = (time: number) => {

@@ -15,7 +15,7 @@ export function HomePage() {
     <PageTransition>
       <HeroSection />
       <AboutPreview />
-      <ParallaxWord text="OSIS × MPK • OSIS × MPK" />
+      <ParallaxWord text="OSIS × MPK" />
       <LeadershipPreview />
       <InformationPreview />
       <DocumentationPreview />
