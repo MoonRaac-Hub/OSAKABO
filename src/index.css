@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #08090B;
+  --color-graphite: #111316;
+  --color-soft-graphite: #242629;
+  --color-osakabo: #FF690D;
+  --color-warm-orange: #FF9A43;
+  --color-off-white: #F5F5F3;
+  --color-muted-gray: #A5A5A5;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-charcoal: #08090B;
+  --bg-graphite: #111316;
+  --bg-soft-graphite: #242629;
+  --accent-orange: #FF690D;
+  --accent-warm: #FF9A43;
+  --text-primary: #F5F5F3;
+  --text-muted: #A5A5A5;
+  --border-subtle: rgba(245, 245, 243, 0.08);
+  --border-strong: rgba(245, 245, 243, 0.16);
+}
+
+html {
+  background-color: var(--bg-charcoal);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-charcoal);
+  color: var(--text-primary);
+  min-height: 100svh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(255, 105, 13, 0.18);
+}
+
+/* Display typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Signature editorial italic display matching reference hero */
+.display-editorial {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+}
+
+/* Subtle architectural grain overlay without heavy blur or GPU load */
+.bg-grain {
+  background-image: radial-gradient(rgba(245, 245, 243, 0.045) 0.7px, transparent 0.7px);
+  background-size: 24px 24px;
+}
+
+/* Ultra-subtle film grain SVG data URI */
+.film-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Focus ring consistent with brand */
+:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242629;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3d42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
