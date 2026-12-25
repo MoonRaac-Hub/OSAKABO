@@ -39,12 +39,12 @@ const CHANNELS = [
 
 export function ContactSection() {
   return (
-    <section className="bg-[#0B0C0F]">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+    <section>
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pb-14 pt-2 sm:py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Identity panel */}
-          <ScrollReveal className="lg:col-span-4 space-y-6">
-            <div className="border border-white/[0.08] bg-[#111316] p-7 sm:p-8">
+          <ScrollReveal from="left" className="hidden space-y-6 lg:col-span-4 lg:block">
+            <div className="rounded-3xl border border-white/[0.08] bg-[#111316]/75 p-7 sm:p-8">
               <div className="flex items-center gap-3.5 pb-6 border-b border-white/[0.08]">
                 <img
                   src={OFFICIAL_LOGOS.osakabo.src}
@@ -77,7 +77,7 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="border border-white/[0.08] bg-[#111316] p-6">
+            <div className="rounded-3xl border border-white/[0.08] bg-[#111316]/75 p-6">
               <p className="font-body text-[10px] font-semibold tracking-[0.22em] uppercase text-[#A5A5A5] mb-3">
                 Identitas Resmi
               </p>
@@ -92,7 +92,7 @@ export function ContactSection() {
           </ScrollReveal>
 
           {/* Direct contact channels */}
-          <div className="lg:col-span-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          <div className="lg:col-span-8 divide-y divide-white/[0.08]">
             {CHANNELS.map(({ key, icon: Icon, data, external, actionLabel }, idx) => (
               <ScrollReveal key={key} delay={idx * 0.06}>
                 <a

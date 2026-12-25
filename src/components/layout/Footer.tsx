@@ -16,14 +16,8 @@ const INSTITUTION_LOGOS = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-auto border-t border-white/[0.08] bg-[#0B0C0F]">
-      {/* Subtle top hairline accent */}
-      <div
-        className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#FF690D]/45 to-transparent"
-        aria-hidden="true"
-      />
-
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+    <footer className="relative z-[1] mt-auto">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-12 pb-[calc(env(safe-area-inset-bottom)+6.5rem)] sm:pt-16 lg:pb-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Identity column */}
           <div className="lg:col-span-5 space-y-6">
@@ -61,7 +55,7 @@ export function Footer() {
                   <div
                     key={logo.label}
                     title={logo.label}
-                    className="flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-xl border border-white/[0.08] bg-[#14161A] p-2 transition-colors hover:border-white/20"
+                    className="flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] p-2 transition duration-300 hover:-translate-y-1 hover:border-[#FF690D]/40"
                   >
                     <img
                       src={logo.src}
@@ -78,7 +72,7 @@ export function Footer() {
           </div>
 
           {/* Navigation column */}
-          <div className="lg:col-span-3">
+          <div className="hidden lg:col-span-3 lg:block">
             <p className="font-body text-[11px] font-semibold tracking-[0.22em] uppercase text-[#FF9A43] mb-4">
               Navigasi
             </p>
@@ -169,7 +163,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Row */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-body text-xs text-[#A5A5A5]">{SITE_CONFIG.copyright}</p>
           <p className="font-body text-[11px] tracking-[0.16em] uppercase text-[#A5A5A5]/80">
             Periode {SITE_CONFIG.period} — {SITE_CONFIG.theme}

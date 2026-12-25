@@ -75,6 +75,14 @@ export interface InformationItem {
   attachments?: InformationAttachment[];
 }
 
+export type DocumentationCategory =
+  | 'Kegiatan Sekolah'
+  | 'Hari Besar'
+  | 'Keagamaan'
+  | 'Olahraga & Seni'
+  | 'Organisasi'
+  | 'Lainnya';
+
 export interface DocumentationPhoto {
   url: string;
   caption?: string;
@@ -86,6 +94,7 @@ export interface DocumentationActivity {
   slotNumber: number;
   title: string;
   date: string;
+  category: DocumentationCategory;
   shortDescription: string;
   /** Path ke thumbnail utama (contoh: '/assets/dokumentasi/kegiatan-01/cover.jpg'). */
   thumbnailUrl: string | null;
@@ -98,5 +107,7 @@ export interface DocumentationActivity {
 
 export interface NavItem {
   label: string;
+  /** Label pendek untuk navigasi bawah di HP. */
+  shortLabel?: string;
   to: string;
 }

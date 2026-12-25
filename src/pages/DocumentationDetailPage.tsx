@@ -25,16 +25,16 @@ export function DocumentationDetailPage() {
 
   return (
     <PageTransition>
-      <section className="bg-[#08090B]">
+      <section>
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
           <BackLink to="/dokumentasi" label="Kembali ke Daftar Dokumentasi" />
 
           {/* Header */}
-          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end border-b border-white/[0.08] pb-10">
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end pb-4">
             <div className="lg:col-span-8">
               <p className="inline-flex items-center gap-3 font-body text-[11px] font-semibold tracking-[0.24em] uppercase text-[#FF9A43] mb-3">
                 <span className="h-[1px] w-7 bg-[#FF690D]" aria-hidden="true" />
-                Slot {String(activity.slotNumber).padStart(2, '0')}
+                {activity.category}
               </p>
               <h1 className="font-display text-[clamp(2rem,4.8vw,3.5rem)] font-bold tracking-[-0.03em] leading-[1.04] text-[#F5F5F3]">
                 {activity.title}
@@ -70,7 +70,7 @@ export function DocumentationDetailPage() {
 
           {/* Primary thumbnail */}
           <div className="mt-10">
-            <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/[0.08] bg-[#111316]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111316]">
               {activity.thumbnailUrl ? (
                 <img
                   src={activity.thumbnailUrl}
@@ -80,9 +80,6 @@ export function DocumentationDetailPage() {
               ) : (
                 <div className="flex h-full flex-col items-center justify-center p-8 text-center bg-grain">
                   <ImageIcon aria-hidden="true" className="h-10 w-10 text-[#A5A5A5]/45 mb-4" />
-                  <p className="font-display text-2xl sm:text-4xl font-bold italic tracking-[-0.03em] text-[#F5F5F3]/25">
-                    KEGIATAN #{String(activity.slotNumber).padStart(2, '0')}
-                  </p>
                   <p className="mt-2 font-body text-xs sm:text-sm text-[#A5A5A5]">
                     Foto belum tersedia.
                   </p>

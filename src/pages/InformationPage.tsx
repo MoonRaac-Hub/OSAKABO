@@ -67,22 +67,14 @@ export function InformationPage() {
   return (
     <PageTransition>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#08090B]">
-        <div
-          className="pointer-events-none absolute -top-24 left-0 h-80 w-96 opacity-25"
-          style={{
-            background:
-              'radial-gradient(circle at 20% 25%, rgba(255, 105, 13, 0.35) 0%, transparent 72%)',
-          }}
-          aria-hidden="true"
-        />
+      <section className="relative">
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24">
           <SectionHeading
             as="h1"
             eyebrow="Pusat Informasi"
             title="Satu pusat,"
             accent="empat kategori."
-            description="Seluruh agenda kegiatan, informasi kelas, pengumuman sekolah, dan pembaruan organisasi dalam satu halaman terstruktur dengan kode warna kategori."
+            description="Agenda, info kelas, pengumuman sekolah, dan kabar organisasi."
           />
 
           {HAS_SAMPLE_INFORMATION && (
@@ -101,7 +93,7 @@ export function InformationPage() {
 
       {/* Important Announcements */}
       {importantItems.length > 0 && (
-        <section className="border-b border-white/[0.08] bg-[#0B0C0F]">
+        <section>
           <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-16">
             <p className="font-body text-[11px] font-semibold tracking-[0.24em] uppercase text-[#FF9A43] mb-6">
               Sorotan / Pengumuman Penting
@@ -118,9 +110,9 @@ export function InformationPage() {
       )}
 
       {/* Filter & List */}
-      <section className="bg-[#08090B]">
+      <section>
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
-          <div className="flex flex-col gap-6 pb-8 border-b border-white/[0.08]">
+          <div className="flex flex-col gap-6 pb-6">
             <div>
               <p className="font-body text-[11px] font-semibold tracking-[0.24em] uppercase text-[#A5A5A5] mb-2">
                 Filter Kategori
@@ -140,7 +132,7 @@ export function InformationPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.28, ease: CINEMATIC_EASE }}
-              className="divide-y divide-white/[0.08] border-b border-white/[0.08]"
+              className="divide-y divide-white/[0.08]"
             >
               {visibleItems.length === 0 && (
                 <p className="py-10 text-center font-body text-sm text-[#A5A5A5]">

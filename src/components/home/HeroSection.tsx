@@ -1,29 +1,28 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { SITE_CONFIG } from '../../data/site';
+import { HeroEmbers } from './HeroEmbers';
 import { ActionButton } from '../ui/ActionButton';
 import { CINEMATIC_EASE } from '../motion/motionConfig';
 
 export function HeroSection() {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const watermarkY = useTransform(scrollY, [0, 800], [0, 140]);
+  const artY = useTransform(scrollY, [0, 800], [0, 90]);
+
   return (
     <section
       aria-label="Pembuka OSAKABO Hub & Connect"
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#08090B]"
+      className="relative"
     >
-      {/* Subtle architectural corner lighting inspired directly by the reference */}
-      <div
-        className="pointer-events-none absolute -top-28 -left-24 h-[420px] w-[480px] opacity-40"
-        style={{
-          background:
-            'radial-gradient(circle at 25% 25%, rgba(255, 105, 13, 0.42) 0%, rgba(255, 105, 13, 0.08) 42%, transparent 72%)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-grain opacity-60"
-        aria-hidden="true"
-      />
+      <HeroEmbers />
 
       {/* Refined curved geometric arc + minimal bottom-right warm accent ribbon */}
+      <motion.div
+        style={{ y: reduce ? 0 : artY }}
+        className="fade-bottom pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
       <svg
         viewBox="0 0 1440 720"
         preserveAspectRatio="xMidYMax slice"
@@ -41,12 +40,6 @@ export function HeroSection() {
             <stop offset="100%" stopColor="#F5F5F3" stopOpacity="0.03" />
           </linearGradient>
         </defs>
-        {/* Subtle sweeping dark arc on right */}
-        <path
-          d="M960 -40 C860 190 920 440 1200 720 L1440 720 L1440 -40 Z"
-          fill="#111316"
-          fillOpacity="0.45"
-        />
         <path
           d="M1110 -40 C985 170 865 445 730 720"
           fill="none"
@@ -65,13 +58,15 @@ export function HeroSection() {
           fillOpacity="0.62"
         />
       </svg>
+      </motion.div>
 
       {/* Watermark Typography — WAJIB dipisah OSA / KABO, BUKAN OSAK / ABO */}
       <motion.div
         initial={{ opacity: 0, x: 16 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1.0, ease: CINEMATIC_EASE }}
-        className="pointer-events-none select-none absolute -right-3 sm:right-2 lg:right-4 top-1/2 -translate-y-1/2 flex flex-col items-end font-display font-bold italic tracking-[-0.055em] leading-[0.82] text-[#F5F5F3]/[0.055]"
+        style={{ y: reduce ? 0 : watermarkY }}
+        className="pointer-events-none select-none absolute -right-3 sm:right-2 lg:right-4 top-1/2 -translate-y-1/2 flex flex-col items-end font-display font-bold italic tracking-[-0.055em] leading-[0.82] text-[#F5F5F3]/[0.035] lg:text-[#F5F5F3]/[0.055]"
         aria-hidden="true"
       >
         <span className="text-[clamp(6.8rem,23vw,20rem)]">OSA</span>
@@ -79,7 +74,7 @@ export function HeroSection() {
       </motion.div>
 
       {/* Main Content */}
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-28 lg:pb-28">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 flex min-h-[calc(100svh-4rem)] flex-col justify-center py-10 sm:py-16 lg:block lg:min-h-0 lg:pt-28 lg:pb-28">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           {/* Primary typography column */}
           <div className="lg:col-span-8 min-w-0">
@@ -137,10 +132,10 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.55, delay: 0.42 }}
-              className="mt-10 flex items-center gap-3 lg:hidden border-t border-white/[0.09] pt-5"
+              className="mt-12 flex items-center gap-3 lg:hidden"
             >
               <span className="h-[2px] w-7 bg-[#FF690D] shrink-0" aria-hidden="true" />
-              <p className="font-body text-[11px] font-medium tracking-[0.22em] uppercase text-[#A5A5A5]">
+              <p className="font-body text-[11px] font-medium tracking-[0.16em] uppercase text-[#A5A5A5]">
                 Tema: <span className="text-[#F5F5F3]">{SITE_CONFIG.theme}</span> •{' '}
                 {SITE_CONFIG.period}
               </p>

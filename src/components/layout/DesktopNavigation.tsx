@@ -5,32 +5,32 @@ import { CINEMATIC_EASE } from '../motion/motionConfig';
 
 export function DesktopNavigation() {
   return (
-    <nav className="hidden lg:flex items-center gap-7 xl:gap-9" aria-label="Navigasi utama">
+    <motion.nav layoutRoot className="hidden lg:flex items-center gap-1" aria-label="Navigasi utama">
       {NAV_ITEMS.map((item) => (
         <NavLink
           key={item.to}
           to={item.to}
           end={item.to === '/'}
           className={({ isActive }) =>
-            `relative py-2 font-body text-[13px] font-medium tracking-[0.02em] transition-colors duration-200 whitespace-nowrap ${
+            `relative rounded-full px-3.5 xl:px-4 py-2.5 font-body text-[13px] font-medium whitespace-nowrap transition-colors duration-200 ${
               isActive ? 'text-[#F5F5F3]' : 'text-[#A5A5A5] hover:text-[#F5F5F3]'
             }`
           }
         >
           {({ isActive }) => (
             <>
-              <span>{item.label}</span>
               {isActive && (
                 <motion.span
                   layoutId="desktop-nav-indicator"
-                  transition={{ duration: 0.35, ease: CINEMATIC_EASE }}
-                  className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#FF690D]"
+                  transition={{ duration: 0.4, ease: CINEMATIC_EASE }}
+                  className="absolute inset-0 rounded-full border border-[#FF690D]/40 bg-[#FF690D]/15"
                 />
               )}
+              <span className="relative">{item.label}</span>
             </>
           )}
         </NavLink>
       ))}
-    </nav>
+    </motion.nav>
   );
 }

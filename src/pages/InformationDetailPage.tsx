@@ -30,7 +30,7 @@ export function InformationDetailPage() {
         <div className="mx-auto max-w-[920px] px-5 sm:px-8 py-12 sm:py-16 lg:py-20">
           <BackLink to="/informasi" label="Kembali ke Pusat Informasi" />
 
-          <header className="mt-8 border-b border-white/[0.08] pb-8">
+          <header className="mt-8 pb-2">
             <div className="flex flex-wrap items-center gap-2.5">
               <CategoryBadge category={item.category} />
               {item.status && <StatusBadge status={item.status} />}
@@ -84,7 +84,7 @@ export function InformationDetailPage() {
           </div>
 
           {item.attachments && item.attachments.length > 0 && (
-            <section className="mt-12 border-t border-white/[0.08] pt-8">
+            <section className="mt-12">
               <h2 className="inline-flex items-center gap-2 font-body text-xs font-semibold tracking-[0.22em] uppercase text-[#FF9A43] mb-4">
                 <Paperclip aria-hidden="true" className="h-3.5 w-3.5" />
                 Lampiran

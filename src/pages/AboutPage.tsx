@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -9,7 +9,8 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { AboutIntro } from '../components/about/AboutIntro';
 import { VisionMission } from '../components/about/VisionMission';
 import { OrganizationSwitcher } from '../components/about/OrganizationSwitcher';
-import { DepartmentAccordion } from '../components/about/DepartmentAccordion';
+import { DivisionExplorer } from '../components/about/DivisionExplorer';
+import { ParallaxWord } from '../components/motion/ParallaxWord';
 import { CINEMATIC_EASE } from '../components/motion/motionConfig';
 
 export function AboutPage() {
@@ -19,31 +20,43 @@ export function AboutPage() {
   const navigate = useNavigate();
   const activeGroup: OrganizationGroup =
     searchParams.get('org') === 'mpk' ? 'MPK' : 'OSIS';
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const selectedId = searchParams.get('divisi');
+  const fromList = Boolean((location.state as { fromList?: boolean } | null)?.fromList);
 
   useEffect(() => {
-    if (location.hash === '#kepengurusan') {
-      const target = document.getElementById('kepengurusan');
-      if (target) {
-        const timer = window.setTimeout(() => {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 120);
-        return () => window.clearTimeout(timer);
-      }
-    }
+    // tautan langsung ke satu divisi: gulir ke daftar pengurusnya
+    if (location.hash !== '#kepengurusan' && !selectedId) return;
+    const timer = window.setTimeout(() => {
+      document
+        .getElementById(selectedId ? 'pengurus' : 'kepengurusan')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+    return () => window.clearTimeout(timer);
   }, [location.hash]);
 
-  const handleGroupChange = (group: OrganizationGroup) => {
-    // hash dipertahankan supaya halaman tidak melompat ke atas
-    navigate(
-      { search: group === 'MPK' ? '?org=mpk' : '', hash: location.hash },
-      { replace: true },
-    );
-    setExpandedId(null);
+  // hash selalu dipertahankan supaya halaman tidak melompat ke atas
+  const goTo = (
+    group: OrganizationGroup,
+    divisi: string | null,
+    options: { replace: boolean; state?: unknown },
+  ) => {
+    const params = new URLSearchParams();
+    if (group === 'MPK') params.set('org', 'mpk');
+    if (divisi) params.set('divisi', divisi);
+    const search = params.toString();
+    navigate({ search: search ? `?${search}` : '', hash: location.hash }, options);
   };
 
-  const handleToggle = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id));
+  // Membuka divisi menambah riwayat, jadi tombol "kembali" di HP menutupnya.
+  const handleSelect = (id: string) =>
+    goTo(activeGroup, id, {
+      replace: Boolean(selectedId),
+      state: { fromList: selectedId ? fromList : true },
+    });
+
+  const handleBack = () => {
+    if (fromList) navigate(-1);
+    else goTo(activeGroup, null, { replace: true });
   };
 
   const departments =
@@ -52,22 +65,14 @@ export function AboutPage() {
   return (
     <PageTransition>
       {/* Page Hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#08090B]">
-        <div
-          className="pointer-events-none absolute -top-24 right-0 h-80 w-96 opacity-30"
-          style={{
-            background:
-              'radial-gradient(circle at 80% 20%, rgba(255, 105, 13, 0.35) 0%, transparent 70%)',
-          }}
-          aria-hidden="true"
-        />
+      <section className="relative">
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24">
           <SectionHeading
             as="h1"
-            eyebrow="01 / Tentang & Kepengurusan"
+            eyebrow="Tentang & Kepengurusan"
             title="Mengenal OSAKABO"
             accent="lebih dekat."
-            description="Profil OSIS & MPK SMK Negeri 2 Bojonegoro periode 2026/2027, visi dan misi resmi, serta struktur kepengurusan interaktif."
+            description="Profil, visi misi, dan pengurus OSIS & MPK periode 2026/2027."
           />
         </div>
       </section>
@@ -75,26 +80,27 @@ export function AboutPage() {
       <AboutIntro />
       <VisionMission />
 
-      {/* Interactive Leadership Section */}
-      <section id="kepengurusan" className="scroll-mt-24 bg-[#08090B]">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <ParallaxWord text="KEPENGURUSAN • 2026/2027" />
+
+      <section id="kepengurusan" className="scroll-mt-20 lg:scroll-mt-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-24">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
-              eyebrow="03 / Struktur Kepengurusan"
+              eyebrow="Struktur Kepengurusan"
               title="Kenali setiap"
               accent="divisi."
-              description="Pilih OSIS atau MPK, lalu klik salah satu divisi untuk membuka daftar pengurus (foto, nama, panggilan, jabatan, dan kelas)."
+              description="Ketuk satu divisi untuk melihat pengurusnya."
             />
             <OrganizationSwitcher
               active={activeGroup}
-              onChange={handleGroupChange}
+              onChange={(group) => goTo(group, null, { replace: true })}
               osisCount={OSIS_DEPARTMENTS.length}
               mpkCount={MPK_DEPARTMENTS.length}
             />
           </div>
 
-          <div className="mt-12">
-            <AnimatePresence mode="wait">
+          <div id="pengurus" className="mt-8 scroll-mt-4 sm:mt-12 lg:scroll-mt-28">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeGroup}
                 initial={{ opacity: 0, y: 12 }}
@@ -102,21 +108,11 @@ export function AboutPage() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3, ease: CINEMATIC_EASE }}
               >
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#FF9A43]">
-                    {activeGroup === 'OSIS'
-                      ? 'OSIS — Pengurus Inti & 10 Sekbid'
-                      : 'MPK — Pengurus Inti & 3 Komisi'}
-                  </p>
-                  <p className="font-body text-xs text-[#A5A5A5]">
-                    Klik baris divisi untuk membuka / menutup daftar pengurus
-                  </p>
-                </div>
-
-                <DepartmentAccordion
+                <DivisionExplorer
                   departments={departments}
-                  expandedId={expandedId}
-                  onToggle={handleToggle}
+                  selectedId={selectedId}
+                  onSelect={handleSelect}
+                  onBack={handleBack}
                 />
               </motion.div>
             </AnimatePresence>

@@ -1,34 +1,47 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { ABOUT_STATS } from '../../data/site';
+import { motion } from 'framer-motion';
+import { CINEMATIC_EASE } from '../motion/motionConfig';
 import { ScrollReveal } from '../motion/ScrollReveal';
+
+/** Lambang tak hingga yang tergambar sendiri saat terlihat. */
+function InfinityMark() {
+  return (
+    <>
+      <span className="sr-only">tak terhingga</span>
+      <svg viewBox="0 0 64 32" aria-hidden="true" className="h-[1em] w-[1.6em]" fill="none">
+        <motion.path
+          d="M32 16C26 8 21 6 15 6C9 6 5 10.5 5 16s4 10 10 10c6 0 11-2 17-10s11-10 17-10c6 0 10 4.500 10 10s-4 10-10 10c-6 0-11-2-17-10Z"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          initial={{ pathLength: 0, opacity: 0 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.6, delay: 0.3, ease: CINEMATIC_EASE }}
+        />
+      </svg>
+    </>
+  );
+}
 
 export function AboutPreview() {
   return (
     <section
       aria-labelledby="about-preview-heading"
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#0B0C0F]"
+      className="relative"
     >
-      {/* Subtle bottom-right warm ambient echo matching reference band */}
-      <div
-        className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-96 opacity-35"
-        style={{
-          background:
-            'radial-gradient(circle at 75% 75%, rgba(255, 105, 13, 0.32) 0%, transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
           {/* Heading */}
-          <ScrollReveal className="lg:col-span-4">
+          <ScrollReveal from="left" className="lg:col-span-4">
             <p className="font-body text-[11px] font-semibold tracking-[0.26em] uppercase text-[#FF9A43] mb-3">
-              01 / Tentang Kami
+              Tentang Kami
             </p>
             <h2
               id="about-preview-heading"
-              className="font-display text-[clamp(2rem,4vw,3.15rem)] font-bold tracking-[-0.035em] leading-[1.02] text-[#F5F5F3]"
+              className="font-display text-[clamp(1.75rem,1rem+2.6vw,3.15rem)] font-bold tracking-[-0.035em] leading-[1.02] text-[#F5F5F3]"
             >
               Mengenal
               <span className="block text-[#FF690D]">
@@ -42,7 +55,7 @@ export function AboutPreview() {
             delay={0.08}
             className="lg:col-span-4 lg:border-l lg:border-white/12 lg:pl-8"
           >
-            <p className="font-body text-sm sm:text-[15px] leading-relaxed text-[#F5F5F3]/80">
+            <p className="font-body text-sm sm:text-[15px] leading-[1.75] text-[#F5F5F3]/80">
               OSIS dan MPK SMK Negeri 2 Bojonegoro adalah wadah untuk
               berorganisasi, berkolaborasi, dan menyampaikan aspirasi demi
               lingkungan sekolah yang lebih baik.
@@ -58,6 +71,7 @@ export function AboutPreview() {
 
           {/* Stats row */}
           <ScrollReveal
+            from="zoom"
             delay={0.16}
             className="lg:col-span-4 grid grid-cols-3 divide-x divide-white/12 lg:border-l lg:border-white/12"
           >
@@ -73,7 +87,7 @@ export function AboutPreview() {
                       : 'text-[#F5F5F3]'
                   }`}
                 >
-                  {stat.value}
+                  {stat.value === '∞' ? <InfinityMark /> : stat.value}
                 </p>
                 <p className="mt-2 font-body text-[11px] sm:text-xs font-medium text-[#A5A5A5] leading-snug">
                   {stat.label}

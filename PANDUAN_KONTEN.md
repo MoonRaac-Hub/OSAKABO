@@ -66,6 +66,7 @@ const KEGIATAN: Record<number, Kegiatan> = {
   1: {
     title: 'Nama Kegiatan Resmi',
     date: '15 Januari 2027',
+    category: 'Kegiatan Sekolah',
     shortDescription: 'Ringkasan singkat dalam 1–2 kalimat.',
     thumbnailUrl: '/assets/dokumentasi/kegiatan-01/cover.jpg',
     photos: [
@@ -76,6 +77,8 @@ const KEGIATAN: Record<number, Kegiatan> = {
   },
 };
 ```
+
+`category` menentukan pengelompokan di halaman Dokumentasi. Tulis persis salah satu: `'Kegiatan Sekolah'`, `'Hari Besar'`, `'Keagamaan'`, `'Olahraga & Seni'`, `'Organisasi'`, atau `'Lainnya'` (dipakai otomatis jika baris ini tidak ditulis). Tombol kategori yang belum punya kegiatan tersembunyi sendiri, dan kotak pencarian mencocokkan judul, tanggal, ringkasan, serta kategori.
 
 > **Penting:** Pastikan pengaturan berbagi folder Google Drive disetel ke **"Siapa saja yang memiliki link — Pelihat (Viewer)"**. Setelah `driveUrl` diisi, tombol **"Lihat Album Lengkap"** di halaman detail akan aktif otomatis.
 

@@ -18,7 +18,7 @@ export const SITE_CONFIG = {
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Beranda', to: '/' },
   { label: 'Tentang', to: '/tentang' },
-  { label: 'Pusat Informasi', to: '/informasi' },
+  { label: 'Pusat Informasi', shortLabel: 'Info', to: '/informasi' },
   { label: 'Dokumentasi', to: '/dokumentasi' },
   { label: 'Kontak', to: '/kontak' },
 ];

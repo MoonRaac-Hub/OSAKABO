@@ -7,7 +7,7 @@ export function NotFoundPage() {
 
   return (
     <PageTransition>
-      <section className="flex min-h-[65vh] items-center justify-center bg-[#08090B] px-5 py-20">
+      <section className="flex min-h-[65vh] items-center justify-center px-5 py-20">
         <div className="max-w-lg text-center">
           <p className="font-display text-[clamp(4.5rem,16vw,8.5rem)] font-bold italic leading-none tracking-[-0.05em] text-[#FF690D]/90">
             404

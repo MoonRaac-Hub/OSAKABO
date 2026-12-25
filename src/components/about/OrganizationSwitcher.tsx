@@ -30,7 +30,7 @@ export function OrganizationSwitcher({
 
   return (
     <div
-      className="inline-flex w-full sm:w-auto rounded-full border border-white/12 bg-[#111316] p-1.5"
+      className="inline-flex w-full sm:w-auto rounded-full border border-white/12 bg-white/[0.04] p-1.5"
       role="group"
       aria-label="Pilih kelompok organisasi"
     >
@@ -42,7 +42,7 @@ export function OrganizationSwitcher({
             type="button"
             aria-pressed={isSelected}
             onClick={() => onChange(opt.id)}
-            className={`relative flex flex-1 sm:flex-none items-center justify-center gap-2.5 rounded-full px-6 sm:px-8 py-3 min-h-[48px] transition-colors ${
+            className={`relative flex flex-1 sm:flex-none flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2.5 rounded-full px-3 sm:px-8 py-2.5 sm:py-3 min-h-[52px] transition-colors ${
               isSelected ? 'text-[#08090B]' : 'text-[#A5A5A5] hover:text-[#F5F5F3]'
             }`}
           >

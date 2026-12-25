@@ -5,13 +5,12 @@ export function AboutIntro() {
   return (
     <section
       aria-labelledby="about-intro-heading"
-      className="border-b border-white/[0.08] bg-[#0B0C0F]"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-10 sm:py-20">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <ScrollReveal className="lg:col-span-5 space-y-5">
+          <ScrollReveal from="left" className="lg:col-span-5 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-13 w-13 items-center justify-center rounded-xl border border-white/10 bg-[#14161A] p-2">
+              <div className="halo flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#14161A] p-2">
                 <img
                   src={OFFICIAL_LOGOS.osakabo.src}
                   width={OFFICIAL_LOGOS.osakabo.width}
@@ -38,23 +37,25 @@ export function AboutIntro() {
               menyuarakan aspirasi.
             </h2>
 
-            <p className="font-body text-sm sm:text-[15px] leading-relaxed text-[#A5A5A5]">
+            <p className="font-body text-sm sm:text-[15px] leading-[1.75] text-[#ADADAD]">
               OSAKABO merupakan identitas bersama OSIS dan MPK SMK Negeri 2
-              Bojonegoro pada periode {SITE_CONFIG.period}. Melalui portal Hub &amp;
+              Bojonegoro pada periode {SITE_CONFIG.period}.
+              <span className="hidden sm:inline">{' '}Melalui portal Hub &amp;
               Connect ini, siswa dapat mengenal organisasi lebih dekat, memantau
-              informasi penting, serta menelusuri arsip kegiatan dengan mudah.
+              informasi penting, serta menelusuri arsip kegiatan dengan mudah.</span>
             </p>
           </ScrollReveal>
 
-          <div className="lg:col-span-7 grid grid-cols-1 gap-px bg-white/[0.08] sm:grid-cols-2">
+          <div className="swipe-row -mx-5 flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto px-5 scroll-px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:col-span-7">
             <ScrollReveal
+              from="zoom"
               delay={0.08}
-              className="flex flex-col justify-between bg-[#111316] p-7 sm:p-8"
+              className="spotlight flex w-[84%] shrink-0 snap-start flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#111316]/75 p-6 sm:w-auto sm:p-8"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-6">
                   <span className="font-body text-[11px] font-semibold tracking-[0.22em] uppercase text-[#FF9A43]">
-                    01 / OSIS
+                    OSIS
                   </span>
                   <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#181A1F] p-1.5">
                     <img
@@ -75,19 +76,20 @@ export function AboutIntro() {
                   menaungi seluruh elemen siswa melalui Pengurus Inti dan 10 Sekbid.
                 </p>
               </div>
-              <p className="mt-6 border-t border-white/[0.08] pt-4 font-body text-xs text-[#F5F5F3]/75">
+              <p className="mt-5 font-body text-xs font-medium text-[#FF9A43]">
                 Peran utama: Perencanaan &amp; pelaksanaan kegiatan siswa
               </p>
             </ScrollReveal>
 
             <ScrollReveal
+              from="zoom"
               delay={0.14}
-              className="flex flex-col justify-between bg-[#111316] p-7 sm:p-8"
+              className="spotlight flex w-[84%] shrink-0 snap-start flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#111316]/75 p-6 sm:w-auto sm:p-8"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-6">
                   <span className="font-body text-[11px] font-semibold tracking-[0.22em] uppercase text-[#FF9A43]">
-                    02 / MPK
+                    MPK
                   </span>
                   <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#181A1F] p-1.5">
                     <img
@@ -108,7 +110,7 @@ export function AboutIntro() {
                   OSIS melalui Pengurus Inti dan 3 Komisi.
                 </p>
               </div>
-              <p className="mt-6 border-t border-white/[0.08] pt-4 font-body text-xs text-[#F5F5F3]/75">
+              <p className="mt-5 font-body text-xs font-medium text-[#FF9A43]">
                 Peran utama: Legislasi, aspirasi &amp; pengawasan OSIS
               </p>
             </ScrollReveal>

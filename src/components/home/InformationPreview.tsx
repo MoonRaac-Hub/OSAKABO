@@ -11,17 +11,16 @@ export function InformationPreview() {
   return (
     <section
       aria-labelledby="info-preview-heading"
-      className="border-b border-white/[0.08] bg-[#0B0C0F]"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-24">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <ScrollReveal>
+          <ScrollReveal from="left">
             <SectionHeading
               id="info-preview-heading"
-              eyebrow="03 / Pusat Informasi"
+              eyebrow="Pusat Informasi"
               title="Kabar terbaru dalam"
               accent="satu kanal."
-              description="Pengumuman sekolah, agenda kegiatan, informasi kelas, dan pembaruan organisasi ditampilkan dengan kode warna kategori agar mudah dipindai."
+              description="Pengumuman, agenda, info kelas, dan kabar organisasi."
             />
           </ScrollReveal>
 
@@ -43,16 +42,15 @@ export function InformationPreview() {
           </p>
         )}
 
-        {/* Editorial list with hairline dividers */}
-        <div className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <div className="mt-6 space-y-3">
           {latest.length === 0 && (
-            <p className="py-8 font-body text-sm text-[#A5A5A5]">Belum ada pengumuman.</p>
+            <p className="rounded-2xl bg-white/[0.035] px-5 py-8 text-center font-body text-sm text-[#A5A5A5]">Belum ada pengumuman.</p>
           )}
           {latest.map((item, idx) => (
             <ScrollReveal key={item.id} delay={idx * 0.05}>
               <Link
                 to={`/informasi/${item.slug}`}
-                className="group flex flex-col gap-4 py-6 sm:py-7 md:grid md:grid-cols-12 md:items-center md:gap-6 transition-colors hover:bg-white/[0.02]"
+                className="spotlight group flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 sm:p-6 md:grid md:grid-cols-12 md:items-center md:gap-6 transition-colors hover:border-[#FF690D]/40"
               >
                 <div className="md:col-span-3 flex flex-wrap items-center gap-2">
                   <CategoryBadge category={item.category} compact />

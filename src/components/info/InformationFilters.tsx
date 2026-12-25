@@ -43,7 +43,7 @@ export function InformationFilters({
 
   return (
     <div
-      className="flex flex-wrap gap-2 sm:gap-2.5"
+      className="swipe-row -mx-5 flex gap-2 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:px-0"
       role="group"
       aria-label="Filter kategori informasi"
     >
@@ -55,10 +55,10 @@ export function InformationFilters({
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(opt.id)}
-            className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2.5 min-h-[42px] font-body text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap ${
+            className={`relative inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 min-h-[44px] font-body text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap ${
               isActive
                 ? 'border-transparent'
-                : 'border-white/12 bg-[#111316] text-[#A5A5A5] hover:border-white/25 hover:text-[#F5F5F3]'
+                : 'border-white/12 bg-white/[0.035] text-[#A5A5A5] hover:border-white/25 hover:text-[#F5F5F3]'
             }`}
           >
             {isActive && (

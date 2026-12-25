@@ -1,8 +1,20 @@
-import type { DocumentationActivity } from '../types';
+import type { DocumentationActivity, DocumentationCategory } from '../types';
+
+/** Urutan tombol kategori di halaman Dokumentasi. */
+export const DOCUMENTATION_CATEGORIES: DocumentationCategory[] = [
+  'Kegiatan Sekolah',
+  'Hari Besar',
+  'Keagamaan',
+  'Olahraga & Seni',
+  'Organisasi',
+  'Lainnya',
+];
 
 interface Kegiatan {
   title: string;
   date: string;
+  /** Pilih salah satu dari DOCUMENTATION_CATEGORIES. Jika kosong: "Lainnya". */
+  category?: DocumentationCategory;
   shortDescription: string;
   thumbnailUrl?: string;
   photos?: DocumentationActivity['photos'];
@@ -17,6 +29,7 @@ interface Kegiatan {
  *   1: {
  *     title: 'Nama Kegiatan',
  *     date: '15 Januari 2027',
+ *     category: 'Kegiatan Sekolah', // atau 'Hari Besar', 'Keagamaan', 'Olahraga & Seni', 'Organisasi'
  *     shortDescription: 'Ringkasan 1-2 kalimat.',
  *     thumbnailUrl: '/assets/dokumentasi/kegiatan-01/cover.jpg',
  *     photos: [{ url: '/assets/dokumentasi/kegiatan-01/01.jpg', caption: 'Keterangan' }],
@@ -39,6 +52,7 @@ const ALL_SLOTS: DocumentationActivity[] = Array.from(
       slotNumber,
       title: `Slot Kegiatan ${padded}`,
       date: 'Tanggal belum diisi',
+      category: 'Lainnya' as DocumentationCategory,
       shortDescription: 'Dokumentasi kegiatan ini akan diunggah setelah tersedia.',
       thumbnailUrl: null,
       photos: [],

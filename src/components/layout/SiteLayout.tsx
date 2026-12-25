@@ -1,12 +1,19 @@
 import type { ReactNode } from 'react';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { Backdrop } from './Backdrop';
+import { BottomNavigation } from './BottomNavigation';
+import { useHideOnScroll } from '../../lib/useHideOnScroll';
+import { useSpotlight } from '../../lib/useSpotlight';
 
 interface SiteLayoutProps {
   children: ReactNode;
 }
 
 export function SiteLayout({ children }: SiteLayoutProps) {
+  const { hidden, scrolled } = useHideOnScroll();
+  useSpotlight();
+
   return (
     <div className="film-grain relative flex min-h-[100svh] flex-col bg-[#08090B] text-[#F5F5F3] overflow-x-clip">
       <a
@@ -15,9 +22,13 @@ export function SiteLayout({ children }: SiteLayoutProps) {
       >
         Lompat ke konten
       </a>
-      <Header />
-      <main id="konten" tabIndex={-1} className="flex-1 min-w-0 focus:outline-none">{children}</main>
+      <Backdrop />
+      <Header hidden={hidden} scrolled={scrolled} />
+      <main id="konten" tabIndex={-1} className="relative z-[1] flex-1 min-w-0 focus:outline-none">
+        {children}
+      </main>
       <Footer />
+      <BottomNavigation hidden={hidden} />
     </div>
   );
 }
