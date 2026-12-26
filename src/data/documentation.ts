@@ -36,7 +36,21 @@ interface Kegiatan {
  *     driveUrl: 'https://drive.google.com/drive/folders/ID_FOLDER',
  *   },
  */
-const KEGIATAN: Record<number, Kegiatan> = {};
+const KEGIATAN: Record<number, Kegiatan> = {
+  1: {
+    title: 'GEMILANG 2026',
+    date: '25 November 2026',
+    category: 'Kegiatan Sekolah',
+    shortDescription: 'Gabungan acara peringatan Hari Guru Nasional, pemilihan Ketua OSIS, dan kokurikuler.',
+    thumbnailUrl: '/assets/dokumentasi/kegiatan-01/cover.jpg',
+    photos: [
+      { url: '/assets/dokumentasi/kegiatan-01/01.jpg', caption: 'Penampilan tari' },
+      { url: '/assets/dokumentasi/kegiatan-01/02.jpg', caption: 'Foto bersama di lapangan' },
+      { url: '/assets/dokumentasi/kegiatan-01/03.jpg', caption: 'Pameran poster demokrasi' },
+    ],
+    driveUrl: 'https://drive.google.com/drive/folders/1nJ1ELJz2gLjFczFTAPkoj5jwJZyEeZrL',
+  },
+};
 
 const TOTAL_SLOT = 16;
 
@@ -61,15 +75,6 @@ const ALL_SLOTS: DocumentationActivity[] = Array.from(
       isPlaceholder: !data,
     };
   },
- {
-      title: 'GEMILANG 2026',
-      date: '25 November 2025',
-      category: 'Kegiatan Sekolah', // atau 'Hari Besar', 'Keagamaan', 'Olahraga & Seni', 'Organisasi'
-      shortDescription: 'Gabungan acara peringatan hari guru nasional, Pemilihan ketua OSIS, dan Konkulikuler',
-      thumbnailUrl: '/assets/dokumentasi/kegiatan-01/cover.jpg',
-      photos: [{ url: '/assets/dokumentasi/kegiatan-01/01.jpg', caption: 'Keterangan' }],
-      driveUrl: 'https://drive.google.com/drive/folders/1nJ1ELJz2gLjFczFTAPkoj5jwJZyEeZrL',
-    },
 );
 
 /** Hanya kegiatan yang sudah diisi di KEGIATAN yang tampil di website. */
