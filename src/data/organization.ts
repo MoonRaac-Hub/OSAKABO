@@ -114,7 +114,7 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     shortName: 'Komunikasi & Bahasa',
     group: 'OSIS',
     description:
-      'Mengembangkan kemampuan komunikasi, public speaking, literasi kebahasaan, dan kelancaran interaksi antarelemen sekolah.',
+      'Mengembangkan kemampuan komunikasi, public speaking, literasi kebahasaan, dan kelancaran interaksi antar warga sekolah.',
     members: createSilhouetteSlots('sekbid-komunikasi-bahasa', 6),
   },
   {
@@ -124,7 +124,7 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     shortName: 'Sastra',
     group: 'OSIS',
     description:
-      'Mendorong apresiasi karya sastra, kreativitas menulis, ekspresi literasi, dan ruang berkarya bagi siswa di bidang seni kata.',
+      'Mendorong apresiasi karya sastra, kreativitas menulis, ekspresi literasi, dan ruang berkarya bagi siswa di bidang seni.',
     members: createSilhouetteSlots('sekbid-sastra', 6),
   },
   {
@@ -134,7 +134,7 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     shortName: 'Kewirausahaan',
     group: 'OSIS',
     description:
-      'Menumbuhkan jiwa mandiri, kreativitas usaha, kemampuan kolaborasi ekonomi kreatif, dan keterampilan kewirausahaan siswa.',
+      'Menumbuhkan jiwa mandiri, kreativitas usaha, kemampuan kolaborasi ekonomi kreatif, dan keterampilan kewirausahaan siswa/i.',
     members: createSilhouetteSlots('sekbid-kewirausahaan', 6),
   },
   {
