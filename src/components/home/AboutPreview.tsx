@@ -41,10 +41,10 @@ export function AboutPreview() {
             </p>
             <h2
               id="about-preview-heading"
-              className="font-display text-[clamp(1.75rem,1rem+2.6vw,3.15rem)] font-bold tracking-[-0.035em] leading-[1.02] text-[#F5F5F3]"
+              className="font-title text-[clamp(1.75rem,1rem+2.6vw,3.15rem)] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#F5F5F3]"
             >
               Mengenal
-              <span className="block text-[#FF690D]">
+              <span className="block text-fire">
                 OSAKABO<span className="text-[#FF9A43]">.</span>
               </span>
             </h2>
@@ -81,7 +81,7 @@ export function AboutPreview() {
                 className="px-3 sm:px-5 first:pl-0 lg:first:pl-7 text-left"
               >
                 <p
-                  className={`font-display text-[clamp(2rem,4.5vw,3rem)] font-bold leading-none tracking-[-0.03em] ${
+                  className={`font-title text-[clamp(2rem,4.5vw,3rem)] font-extrabold leading-none tracking-[-0.03em] ${
                     'isOrange' in stat && stat.isOrange
                       ? 'text-[#FF690D]'
                       : 'text-[#F5F5F3]'

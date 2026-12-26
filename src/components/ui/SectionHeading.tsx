@@ -30,17 +30,17 @@ export function SectionHeading({
       </p>
       <Tag
         id={id}
-        className={`font-display font-bold tracking-[-0.035em] leading-[1.02] text-[#F5F5F3] ${
+        className={`font-title font-extrabold tracking-[-0.03em] leading-[1.06] text-balance text-[#F5F5F3] ${
           as === 'h1'
-            ? 'text-[clamp(2.1rem,1rem+4.6vw,4.75rem)]'
-            : 'text-[clamp(1.65rem,1rem+2.6vw,3.25rem)]'
+            ? 'text-[clamp(1.9rem,0.9rem+4.1vw,4.2rem)]'
+            : 'text-[clamp(1.45rem,0.9rem+2.3vw,2.9rem)]'
         }`}
       >
         {title}
         {accent && (
           <>
             {' '}
-            <span className="text-[#FF690D]">{accent}</span>
+            <span className="text-fire">{accent}</span>
           </>
         )}
       </Tag>

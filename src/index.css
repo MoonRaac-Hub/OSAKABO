@@ -5,11 +5,13 @@
   --color-graphite: #111316;
   --color-soft-graphite: #242629;
   --color-osakabo: #FF690D;
+  --color-fire: #FF3B1F;
   --color-warm-orange: #FF9A43;
   --color-off-white: #F5F5F3;
   --color-muted-gray: #A5A5A5;
 
   --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-title: "Montserrat", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
@@ -59,6 +61,15 @@ button {
 /* Display typography helpers */
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-title {
+  font-family: var(--font-title);
+}
+
+.glow-fire {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 59, 31, 0.17), rgba(255, 59, 31, 0.05) 55%, transparent);
 }
 
 .font-body {
@@ -145,7 +156,7 @@ button {
 
 /* Nyala api di belakang logo hero */
 .flame-glow {
-  background: radial-gradient(closest-side, rgba(255, 105, 13, 0.55), rgba(255, 105, 13, 0.16) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(255, 59, 31, 0.5), rgba(255, 59, 31, 0.15) 55%, transparent);
   animation: halo 3.2s ease-in-out infinite;
 }
 
@@ -177,7 +188,7 @@ button {
   inset: -10px;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 105, 13, 0.45), transparent);
+  background: radial-gradient(closest-side, rgba(255, 59, 31, 0.42), transparent);
   animation: halo 3.6s ease-in-out infinite;
 }
 

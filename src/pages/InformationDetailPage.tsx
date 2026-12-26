@@ -41,7 +41,7 @@ export function InformationDetailPage() {
               )}
             </div>
 
-            <h1 className="mt-5 font-display text-[clamp(1.85rem,4.5vw,3rem)] font-bold tracking-[-0.03em] leading-[1.08] text-[#F5F5F3]">
+            <h1 className="mt-5 font-title text-[clamp(1.85rem,4.5vw,3rem)] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#F5F5F3]">
               {item.title}
             </h1>
 
@@ -99,7 +99,7 @@ export function InformationDetailPage() {
                       className="group flex items-center justify-between gap-4 border border-white/[0.1] bg-[#111316] px-5 py-4 transition-colors hover:border-[#FF690D]/60"
                     >
                       <div>
-                        <span className="block font-display text-sm sm:text-base font-bold text-[#F5F5F3] group-hover:text-[#FF9A43]">
+                        <span className="block font-title text-sm sm:text-base font-extrabold text-[#F5F5F3] group-hover:text-[#FF9A43]">
                           {att.label}
                         </span>
                         <span className="font-body text-[11px] uppercase tracking-[0.14em] text-[#A5A5A5]">

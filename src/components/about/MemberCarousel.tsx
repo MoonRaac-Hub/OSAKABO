@@ -63,7 +63,7 @@ export function MemberCarousel({ members, label }: { members: MemberItem[]; labe
           >
             <SilhouetteAvatar src={member.foto} alt={member.nama} slotIndex={idx} />
             <div className="p-3">
-              <p className="font-display text-sm font-bold leading-snug text-[#F5F5F3]">
+              <p className="font-title text-sm font-extrabold leading-snug text-[#F5F5F3]">
                 {member.nama}
               </p>
               {member.isPlaceholder ? (
@@ -85,7 +85,7 @@ export function MemberCarousel({ members, label }: { members: MemberItem[]; labe
         <div className="mt-4 flex items-center justify-between gap-4">
           <p className="font-body text-xs text-[#A5A5A5]">
             Geser untuk melihat
-            <span className="ml-3 font-display text-sm font-bold tabular-nums text-[#F5F5F3]">
+            <span className="ml-3 font-title text-sm font-extrabold tabular-nums text-[#F5F5F3]">
               {position.index + 1}–{Math.min(position.index + position.perView, members.length)} dari {members.length}
             </span>
           </p>

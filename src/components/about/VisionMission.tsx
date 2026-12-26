@@ -79,7 +79,7 @@ export function VisionMission() {
                   <span className="font-body text-[11px] font-semibold tracking-[0.22em] uppercase text-[#FF9A43]">
                     {entry.group} • 2026/2027
                   </span>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-[#F5F5F3]">
+                  <h3 className="mt-1 font-title text-2xl font-extrabold text-[#F5F5F3]">
                     {entry.label}
                   </h3>
                 </div>
@@ -92,7 +92,7 @@ export function VisionMission() {
                 <p className="font-body text-[11px] font-semibold tracking-[0.22em] uppercase text-[#A5A5A5] mb-3">
                   Visi
                 </p>
-                <blockquote className="border-l-2 border-[#FF690D] pl-5 font-display text-lg xl:text-xl font-semibold leading-snug text-[#F5F5F3]">
+                <blockquote className="border-l-2 border-[#FF690D] pl-5 font-title text-lg xl:text-xl font-extrabold leading-snug text-[#F5F5F3]">
                   “{entry.visi}”
                 </blockquote>
               </div>
@@ -104,7 +104,7 @@ export function VisionMission() {
                 <ol className="space-y-3.5">
                   {entry.misi.map((point, mIdx) => (
                     <li key={point} className="flex gap-4">
-                      <span className="font-display text-xs font-bold text-[#FF9A43] pt-1 shrink-0 tabular-nums">
+                      <span className="font-title text-xs font-extrabold text-[#FF9A43] pt-1 shrink-0 tabular-nums">
                         {String(mIdx + 1).padStart(2, '0')}
                       </span>
                       <p className="font-body text-sm leading-relaxed text-[#F5F5F3]/82">
@@ -138,7 +138,7 @@ export function VisionMission() {
                   <span className="font-body text-[10px] font-semibold tracking-[0.22em] uppercase text-[#FF9A43]">
                     {activeEntry.group} • 2026/2027
                   </span>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#F5F5F3]">
+                  <h3 className="mt-1 font-title text-xl font-extrabold text-[#F5F5F3]">
                     {activeEntry.label}
                   </h3>
                 </div>
@@ -151,7 +151,7 @@ export function VisionMission() {
                 <p className="font-body text-[10px] font-semibold tracking-[0.22em] uppercase text-[#A5A5A5] mb-2.5">
                   Visi
                 </p>
-                <blockquote className="border-l-2 border-[#FF690D] pl-4 font-display text-base sm:text-lg font-semibold leading-snug text-[#F5F5F3]">
+                <blockquote className="border-l-2 border-[#FF690D] pl-4 font-title text-base sm:text-lg font-extrabold leading-snug text-[#F5F5F3]">
                   “{activeEntry.visi}”
                 </blockquote>
               </div>
@@ -169,7 +169,7 @@ export function VisionMission() {
                       transition={{ delay: (mIdx - 2) * 0.05, duration: 0.35, ease: CINEMATIC_EASE }}
                       className="flex gap-3"
                     >
-                      <span className="font-display text-xs font-bold text-[#FF9A43] pt-0.5 shrink-0 tabular-nums">
+                      <span className="font-title text-xs font-extrabold text-[#FF9A43] pt-0.5 shrink-0 tabular-nums">
                         {String(mIdx + 1).padStart(2, '0')}
                       </span>
                       <p className="font-body text-sm leading-relaxed text-[#F5F5F3]/85">

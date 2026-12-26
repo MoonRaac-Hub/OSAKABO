@@ -19,7 +19,7 @@ export function ContactCTA() {
             className="display-editorial text-[clamp(2rem,1rem+4.6vw,4.9rem)] text-[#F5F5F3]"
           >
             TERHUBUNG LEBIH ERAT BERSAMA{' '}
-            <span className="text-[#FF690D]">OSAKABO.</span>
+            <span className="text-fire">OSAKABO.</span>
           </h2>
           <p className="mt-5 max-w-xl font-body text-sm sm:text-base leading-relaxed text-[#A5A5A5]">
             Ikuti kegiatan kami di Instagram{' '}

@@ -58,7 +58,7 @@ export function InformationPreview() {
                 </div>
 
                 <div className="md:col-span-6 min-w-0">
-                  <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43]">
+                  <h3 className="font-title text-lg sm:text-xl font-extrabold tracking-[-0.02em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43]">
                     {item.title}
                   </h3>
                   <p className="mt-1.5 font-body text-sm text-[#A5A5A5] line-clamp-2">

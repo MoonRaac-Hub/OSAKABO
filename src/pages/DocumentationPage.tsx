@@ -148,7 +148,7 @@ export function DocumentationPage() {
                 ) : (
                   groups.map((group) => (
                     <section key={group.name} aria-label={group.name}>
-                      <h2 className="mb-4 flex items-baseline gap-3 font-display text-xl font-bold text-[#F5F5F3]">
+                      <h2 className="mb-4 flex items-baseline gap-3 font-title text-xl font-extrabold text-[#F5F5F3]">
                         {group.name}
                         <span className="font-body text-xs font-medium text-[#A5A5A5]">
                           {group.items.length} kegiatan

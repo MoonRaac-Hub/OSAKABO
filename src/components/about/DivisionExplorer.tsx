@@ -74,7 +74,7 @@ export function DivisionExplorer({ departments, selectedId, onSelect, onBack }: 
               <h3
                 id={`judul-${selected.id}`}
                 tabIndex={-1}
-                className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#F5F5F3] focus:outline-none"
+                className="mt-1 font-title text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#F5F5F3] focus:outline-none"
               >
                 {selected.name}
               </h3>
@@ -91,7 +91,7 @@ export function DivisionExplorer({ departments, selectedId, onSelect, onBack }: 
               >
                 <span className="min-w-0">
                   <span className="block font-body text-[11px] text-[#A5A5A5]">Selanjutnya</span>
-                  <span className="block truncate font-display text-base font-bold text-[#F5F5F3]">
+                  <span className="block truncate font-title text-base font-extrabold text-[#F5F5F3]">
                     {next.shortName}
                   </span>
                 </span>
@@ -121,12 +121,12 @@ export function DivisionExplorer({ departments, selectedId, onSelect, onBack }: 
                   >
                     <span
                       aria-hidden="true"
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#08090B]/70 font-display text-xs font-bold text-[#FF9A43]"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#08090B]/70 font-title text-xs font-extrabold text-[#FF9A43]"
                     >
                       {dept.code}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-display text-[15px] font-bold leading-snug text-[#F5F5F3]">
+                      <span className="block font-title text-[15px] font-extrabold leading-snug text-[#F5F5F3]">
                         {dept.shortName === `Komisi ${dept.code}` || dept.isCore ? dept.name : dept.shortName}
                       </span>
                       <span className="block font-body text-xs text-[#A5A5A5]">{caption(dept)}</span>

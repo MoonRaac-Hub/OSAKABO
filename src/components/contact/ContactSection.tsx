@@ -54,7 +54,7 @@ export function ContactSection() {
                   className="h-12 w-12 shrink-0 object-contain"
                 />
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#F5F5F3]">
+                  <h2 className="font-title text-xl font-extrabold text-[#F5F5F3]">
                     {SITE_CONFIG.fullName}
                   </h2>
                   <p className="font-body text-xs tracking-[0.16em] uppercase text-[#FF9A43]">
@@ -109,7 +109,7 @@ export function ContactSection() {
                       <p className="font-body text-[11px] font-semibold tracking-[0.2em] uppercase text-[#A5A5A5]">
                         {data.platform}
                       </p>
-                      <h3 className="mt-1 font-display text-[15px] min-[400px]:text-lg sm:text-2xl font-bold tracking-[-0.02em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43] break-all sm:break-normal">
+                      <h3 className="mt-1 font-title text-[15px] min-[400px]:text-lg sm:text-2xl font-extrabold tracking-[-0.02em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43] break-all sm:break-normal">
                         {data.handle}
                       </h3>
                       <p className="mt-2 max-w-xl font-body text-sm leading-relaxed text-[#A5A5A5]">

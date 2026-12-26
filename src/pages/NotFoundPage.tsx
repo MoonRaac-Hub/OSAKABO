@@ -9,10 +9,10 @@ export function NotFoundPage() {
     <PageTransition>
       <section className="flex min-h-[65vh] items-center justify-center px-5 py-20">
         <div className="max-w-lg text-center">
-          <p className="font-display text-[clamp(4.5rem,16vw,8.5rem)] font-bold italic leading-none tracking-[-0.05em] text-[#FF690D]/90">
+          <p className="font-title text-[clamp(4.5rem,16vw,8.5rem)] font-extrabold italic leading-none tracking-[-0.05em] text-[#FF690D]/90">
             404
           </p>
-          <h1 className="mt-4 font-display text-2xl sm:text-3xl font-bold text-[#F5F5F3]">
+          <h1 className="mt-4 font-title text-2xl sm:text-3xl font-extrabold text-[#F5F5F3]">
             Halaman tidak ditemukan.
           </h1>
           <p className="mt-3 font-body text-sm sm:text-base text-[#A5A5A5]">

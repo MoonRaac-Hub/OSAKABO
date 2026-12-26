@@ -61,7 +61,7 @@ export function LeadershipPreview() {
             <ScrollReveal
               key={group.name}
               from={group.from}
-              className={`${group.span} spotlight min-w-0 rounded-3xl border border-white/[0.09] bg-gradient-to-b from-[#FF690D]/[0.12] via-[#14151A]/90 to-[#111316]/90 p-4 sm:p-7`}
+              className={`${group.span} spotlight min-w-0 rounded-3xl border border-white/[0.09] bg-gradient-to-b ${group.name === 'MPK' ? 'from-fire/[0.14]' : 'from-[#FF690D]/[0.12]'} via-[#14151A]/90 to-[#111316]/90 p-4 sm:p-7`}
             >
               <div className="flex items-center gap-3.5 px-1">
                 <img
@@ -73,13 +73,13 @@ export function LeadershipPreview() {
                   className="h-12 w-12 shrink-0 object-contain"
                 />
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-display text-2xl font-bold leading-none tracking-[-0.02em] text-[#F5F5F3]">
+                  <h3 className="font-title text-2xl font-extrabold leading-none tracking-[-0.02em] text-[#F5F5F3]">
                     {group.name}
                   </h3>
                   <p className="mt-1.5 font-body text-xs text-[#B5B5B5]">{group.role}</p>
                 </div>
                 <p className="shrink-0 text-right">
-                  <span className="block font-display text-3xl font-bold leading-none text-[#FF9A43]">
+                  <span className="block font-title text-3xl font-extrabold leading-none text-[#FF9A43]">
                     {group.departments.filter((d) => !d.isCore).length}
                   </span>
                   <span className="font-body text-[11px] text-[#B5B5B5]">{group.unit}</span>
@@ -107,7 +107,7 @@ export function LeadershipPreview() {
                       ) : (
                         <>
                           <span
-                            className={`font-display font-bold text-[#FF9A43] ${
+                            className={`font-title font-extrabold text-[#FF9A43] ${
                               group.name === 'MPK'
                                 ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FF690D]/15 text-sm'
                                 : 'text-xs'

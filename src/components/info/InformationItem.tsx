@@ -27,7 +27,7 @@ export function InformationItem({ item, featured = false }: InformationItemProps
             )}
           </div>
 
-          <h3 className="mt-5 font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] leading-snug text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43]">
+          <h3 className="mt-5 font-title text-xl sm:text-2xl font-extrabold tracking-[-0.02em] leading-snug text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43]">
             {item.title}
           </h3>
           <p className="mt-3 font-body text-sm leading-relaxed text-[#A5A5A5]">
@@ -68,7 +68,7 @@ export function InformationItem({ item, featured = false }: InformationItemProps
       </div>
 
       <div className="md:col-span-6 min-w-0">
-        <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] leading-snug text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43]">
+        <h3 className="font-title text-lg sm:text-xl font-extrabold tracking-[-0.02em] leading-snug text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43]">
           {item.title}
         </h3>
         <p className="mt-1.5 font-body text-sm leading-relaxed text-[#A5A5A5] line-clamp-2">

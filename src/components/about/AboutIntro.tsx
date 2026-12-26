@@ -20,7 +20,7 @@ export function AboutIntro() {
                 />
               </div>
               <div>
-                <p className="font-display text-lg font-bold text-[#F5F5F3]">
+                <p className="font-title text-lg font-extrabold text-[#F5F5F3]">
                   {SITE_CONFIG.fullName}
                 </p>
                 <p className="font-body text-xs tracking-[0.16em] uppercase text-[#FF9A43]">
@@ -31,9 +31,9 @@ export function AboutIntro() {
 
             <h2
               id="about-intro-heading"
-              className="font-display text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold tracking-[-0.03em] leading-[1.08] text-[#F5F5F3]"
+              className="font-title text-[clamp(1.75rem,3.4vw,2.6rem)] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#F5F5F3]"
             >
-              Satu wadah untuk <span className="text-[#FF690D]">berkarya</span> dan
+              Satu wadah untuk <span className="text-fire">berkarya</span> dan
               menyuarakan aspirasi.
             </h2>
 
@@ -67,7 +67,7 @@ export function AboutIntro() {
                     />
                   </div>
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#F5F5F3]">
+                <h3 className="font-title text-xl font-extrabold text-[#F5F5F3]">
                   Organisasi Siswa Intra Sekolah
                 </h3>
                 <p className="mt-3 hidden font-body text-sm leading-relaxed text-[#A5A5A5] sm:block">
@@ -101,7 +101,7 @@ export function AboutIntro() {
                     />
                   </div>
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#F5F5F3]">
+                <h3 className="font-title text-xl font-extrabold text-[#F5F5F3]">
                   Majelis Perwakilan Kelas
                 </h3>
                 <p className="mt-3 hidden font-body text-sm leading-relaxed text-[#A5A5A5] sm:block">

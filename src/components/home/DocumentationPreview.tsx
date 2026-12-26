@@ -72,7 +72,7 @@ export function DocumentationPreview() {
 
                   <div className="flex min-w-0 flex-1 items-center justify-between gap-3 pr-1 sm:gap-4 sm:border-t sm:border-white/[0.06] sm:p-6">
                     <div className="min-w-0">
-                      <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43] line-clamp-2 sm:line-clamp-1">
+                      <h3 className="font-title text-lg font-extrabold tracking-[-0.015em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43] line-clamp-2 sm:line-clamp-1">
                         {activity.title}
                       </h3>
                       <p className="mt-1 font-body text-xs text-[#A5A5A5]">

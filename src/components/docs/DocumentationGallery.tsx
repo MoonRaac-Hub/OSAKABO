@@ -49,7 +49,7 @@ export function DocumentationGallery({ activities }: DocumentationGalleryProps) 
                   <p className="font-body text-[11px] font-semibold text-[#FF9A43]">
                     {activity.category} • {activity.date}
                   </p>
-                  <h3 className="mt-1.5 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-[#F5F5F3]">
+                  <h3 className="mt-1.5 font-title text-lg font-extrabold leading-snug tracking-[-0.015em] text-[#F5F5F3]">
                     {activity.title}
                   </h3>
                   <p className="mt-1.5 font-body text-[13px] leading-relaxed text-[#A5A5A5] line-clamp-2">

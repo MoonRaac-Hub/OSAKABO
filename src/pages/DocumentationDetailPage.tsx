@@ -36,7 +36,7 @@ export function DocumentationDetailPage() {
                 <span className="h-[1px] w-7 bg-[#FF690D]" aria-hidden="true" />
                 {activity.category}
               </p>
-              <h1 className="font-display text-[clamp(2rem,4.8vw,3.5rem)] font-bold tracking-[-0.03em] leading-[1.04] text-[#F5F5F3]">
+              <h1 className="font-title text-[clamp(2rem,4.8vw,3.5rem)] font-extrabold tracking-[-0.03em] leading-[1.04] text-[#F5F5F3]">
                 {activity.title}
               </h1>
               <p className="mt-3 inline-flex items-center gap-2 font-body text-sm text-[#A5A5A5]">
@@ -91,7 +91,7 @@ export function DocumentationDetailPage() {
           {/* Curated selected photos */}
           <section className="mt-12">
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F5F5F3]">
+              <h2 className="font-title text-xl sm:text-2xl font-extrabold text-[#F5F5F3]">
                 Foto Pilihan
               </h2>
               <p className="font-body text-xs text-[#A5A5A5]">
