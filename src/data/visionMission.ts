@@ -12,7 +12,7 @@ export const VISION_MISSION_DATA: VisionMissionEntry[] = [
   {
     group: 'OSIS',
     label: 'Visi & Misi OSIS',
-    sourceNote: 'Sumber: Poster PILKETOS Periode 26/27',
+    sourceNote: 'Sumber: PILKETOS Periode 26/27',
     visi: 'Menjadikan OSIS sebagai agen perubahan atau roda penggerak sekaligus sebagai role model yang aktif dan kolaboratif guna melahirkan generasi STM yang berprestasi tanpa batas.',
     misi: [
       'Menanamkan disiplin, tanggung jawab, integritas, dan rasa saling menghargai untuk mempererat kebersamaan seluruh siswa.',
@@ -26,7 +26,7 @@ export const VISION_MISSION_DATA: VisionMissionEntry[] = [
   {
     group: 'MPK',
     label: 'Visi & Misi MPK',
-    sourceNote: 'Sumber: Materi Resmi MPK Periode 26/27',
+    sourceNote: 'Sumber: Kongres Resmi MPK Periode 26/27',
     visi: 'Menjadikan MPK sebagai wadah bagi seluruh siswa untuk menyampaikan aspirasi, pendapat, dan keluhan dengan nyaman, terbuka, serta bertanggung jawab.',
     misi: [
       'Menampung seluruh aspirasi siswa dan menyalurkannya secara adil, transparan, dan bertanggung jawab.',

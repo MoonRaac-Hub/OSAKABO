@@ -44,7 +44,19 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     isCore: true,
     description:
       'Jajaran pimpinan inti yang mengoordinasikan seluruh program, administrasi, keuangan, dan sinergi antar-sekbid OSIS SMK Negeri 2 Bojonegoro.',
-    members: createSilhouetteSlots('osis-inti', 6),
+    members: [
+      {
+        id: 'osis-inti-01',
+        foto: null,
+        nama: 'Arya Uki Rizabekti',
+        panggilan: 'Arya',
+        jabatan: 'Ketua OSIS',
+        kelas: 'XI TKJ 1',
+        isPlaceholder: false,
+      },
+      // Slot 02–06 tetap siluet sampai datanya diisi.
+      ...createSilhouetteSlots('osis-inti', 6).slice(1),
+    ],
   },
   {
     id: 'sekbid-keagamaan',
