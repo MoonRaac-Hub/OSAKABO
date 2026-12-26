@@ -54,6 +54,15 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
         kelas: 'XI TKJ 1',
         isPlaceholder: false,
       },
+      {
+        id: 'osis-inti-02',
+        foto: null,
+        nama: 'Meliana Putri Dwi Artanti',
+        panggilan: 'Meli',
+        jabatan: 'Wakil Ketua OSIS',
+        kelas: 'X TKJ 2',
+        isPlaceholder: false,
+      },
       // Slot 02–06 tetap siluet sampai datanya diisi.
       ...createSilhouetteSlots('osis-inti', 6).slice(1),
     ],
