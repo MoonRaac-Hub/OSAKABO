@@ -8,10 +8,10 @@ export const SITE_CONFIG = {
   shortOrg: 'OSIS & MPK • SMKN 2 BOJONEGORO',
   school: 'SMK Negeri 2 Bojonegoro',
   period: '2026/2027',
-  theme: 'Semangat Membara',
+  theme: 'KOOR TERKECE',
   heroDescription:
-    'Mengenal lebih dekat, terhubung lebih erat, dan tumbuh bersama.',
-  heroMotto: ['SATU ORGANISASI.', 'SATU KONEKSI.', 'SATU TUJUAN.'],
+    'MVP Hub & MVP Connect gagal? kita turunkan OSAKABO Hub & Connect.',
+  heroMotto: ['#TIK GOKILL.', '#TIK JAYA-JAYA.', '#TIK ON TOP!.'],
   copyright: '© 2026–2027 OSAKABO • OSIS & MPK SMK Negeri 2 Bojonegoro.',
 } as const;
 
