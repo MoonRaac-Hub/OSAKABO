@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { formatDateID, HAS_SAMPLE_INFORMATION, SORTED_INFORMATION } from '../../lib/content';
+import { HAS_SAMPLE_INFORMATION, SORTED_INFORMATION } from '../../lib/content';
 import { ScrollReveal } from '../motion/ScrollReveal';
 import { SectionHeading } from '../ui/SectionHeading';
-import { CategoryBadge, StatusBadge } from '../ui/CategoryBadge';
+import { InformationCard } from '../info/InformationCard';
 
 export function InformationPreview() {
   const latest = SORTED_INFORMATION.slice(0, 4);
@@ -38,7 +38,7 @@ export function InformationPreview() {
         {HAS_SAMPLE_INFORMATION && (
           <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#14161A] px-3.5 py-1.5 font-body text-[11px] text-[#A5A5A5]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9A43]" aria-hidden="true" />
-            Entri berlabel [CONTOH] adalah data contoh, bukan pengumuman resmi sekolah.
+            Entri berlabel Data Contoh adalah data contoh, bukan pengumuman resmi sekolah.
           </p>
         )}
 
@@ -48,33 +48,7 @@ export function InformationPreview() {
           )}
           {latest.map((item, idx) => (
             <ScrollReveal key={item.id} delay={idx * 0.05}>
-              <Link
-                to={`/informasi/${item.slug}`}
-                className="spotlight group flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 sm:p-6 md:grid md:grid-cols-12 md:items-center md:gap-6 transition-colors hover:border-[#FF690D]/40"
-              >
-                <div className="md:col-span-3 flex flex-wrap items-center gap-2">
-                  <CategoryBadge category={item.category} compact />
-                  {item.status && <StatusBadge status={item.status} />}
-                </div>
-
-                <div className="md:col-span-6 min-w-0">
-                  <h3 className="font-title text-lg sm:text-xl font-extrabold tracking-[-0.02em] text-[#F5F5F3] transition-colors group-hover:text-[#FF9A43]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 font-body text-sm text-[#A5A5A5] line-clamp-2">
-                    {item.summary}
-                  </p>
-                </div>
-
-                <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-4">
-                  <span className="font-body text-xs text-[#A5A5A5] whitespace-nowrap">
-                    {formatDateID(item.publishedAt, 'short')}
-                  </span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 text-[#A5A5A5] transition duration-300 group-hover:border-[#FF690D] group-hover:bg-[#FF690D] group-hover:text-[#08090B]">
-                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                  </span>
-                </div>
-              </Link>
+              <InformationCard item={item} highlight={item.isImportant} />
             </ScrollReveal>
           ))}
         </div>

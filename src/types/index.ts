@@ -6,6 +6,12 @@ export type InformationCategory =
   | 'pengumuman-sekolah'
   | 'info-organisasi';
 
+export type InformationIconName =
+  | 'kalender' | 'jam' | 'lokasi' | 'lonceng' | 'pengumuman' | 'penting' | 'dokumen' | 'rapat'
+  | 'anggota' | 'bendera' | 'pemilihan' | 'bintang' | 'sekolah' | 'buku' | 'kelulusan' | 'piala'
+  | 'olahraga' | 'musik' | 'seni' | 'kamera' | 'ibadah' | 'kesehatan' | 'lingkungan' | 'komputer'
+  | 'usaha';
+
 export type InformationStatus = 'mendatang' | 'berlalu' | 'berlangsung';
 
 export interface MemberItem {
@@ -70,6 +76,10 @@ export interface InformationItem {
   summary: string;
   content: string[];
   isImportant?: boolean;
+  /** Foto kecil, contoh '/assets/informasi/rapat.webp'. Kosong: tampil ikon. */
+  image?: string;
+  /** Pilihan ikon bila tanpa foto. Kosong: ikon mengikuti kategori. */
+  icon?: InformationIconName | (string & {});
   /** Wajib true untuk data contoh agar UI selalu menampilkan penanda jelas. */
   isSample: boolean;
   attachments?: InformationAttachment[];

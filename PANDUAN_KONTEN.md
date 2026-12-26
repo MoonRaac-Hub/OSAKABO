@@ -107,6 +107,8 @@ const KEGIATAN: Record<number, Kegiatan> = {
   ],
   isImportant: true,         // true jika ingin ditampilkan di Sorotan Atas
   isSample: false,           // WAJIB false untuk pengumuman resmi
+  image: '/assets/informasi/rapat.webp', // opsional: foto kecil di kartu
+  icon: 'rapat',             // opsional: ikon bila tanpa foto
   attachments: [             // opsional
     {
       label: 'Unduh Surat Edaran',
@@ -116,6 +118,12 @@ const KEGIATAN: Record<number, Kegiatan> = {
   ],
 }
 ```
+
+### Foto dan ikon
+
+- **Foto:** simpan di `public/assets/informasi/` (1200×675, `.webp`/`.jpg`, maks 200 KB), lalu isi `image`.
+- **Ikon:** dipakai bila tidak ada foto. Pilih salah satu: `kalender`, `jam`, `lokasi`, `lonceng`, `pengumuman`, `penting`, `dokumen`, `rapat`, `anggota`, `bendera`, `pemilihan`, `bintang`, `sekolah`, `buku`, `kelulusan`, `piala`, `olahraga`, `musik`, `seni`, `kamera`, `ibadah`, `kesehatan`, `lingkungan`, `komputer`, `usaha`.
+- Kalau `icon` kosong atau salah ketik, ikon mengikuti kategori.
 
 Kode warna kategori diatur otomatis:
 - **Yellow (`event-agenda`)**: Event & Agenda

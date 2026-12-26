@@ -14,7 +14,7 @@ import {
   InformationFilters,
   type FilterValue,
 } from '../components/info/InformationFilters';
-import { InformationItem } from '../components/info/InformationItem';
+import { InformationCard } from '../components/info/InformationCard';
 import { ScrollReveal } from '../components/motion/ScrollReveal';
 import { CINEMATIC_EASE } from '../components/motion/motionConfig';
 
@@ -83,7 +83,7 @@ export function InformationPage() {
             <p className="font-body leading-relaxed">
               <strong className="font-semibold text-[#FF9A43]">Catatan Data Contoh:</strong>{' '}
               Seluruh entri yang tampil saat ini merupakan data dummy (ditandai{' '}
-              <span className="font-semibold">[CONTOH]</span>) untuk memperlihatkan alur
+              <span className="font-semibold">Data Contoh</span>) untuk memperlihatkan alur
               fitur, bukan pengumuman resmi dari SMK Negeri 2 Bojonegoro.
             </p>
           </div>
@@ -94,14 +94,14 @@ export function InformationPage() {
       {/* Important Announcements */}
       {importantItems.length > 0 && (
         <section>
-          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-16">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
             <p className="font-body text-[11px] font-semibold tracking-[0.24em] uppercase text-[#FF9A43] mb-6">
               Sorotan / Pengumuman Penting
             </p>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className={`grid grid-cols-1 gap-4 ${importantItems.length > 1 ? 'md:grid-cols-2' : ''}`}>
               {importantItems.map((item, idx) => (
                 <ScrollReveal key={item.id} delay={idx * 0.06}>
-                  <InformationItem item={item} featured />
+                  <InformationCard item={item} highlight />
                 </ScrollReveal>
               ))}
             </div>
@@ -132,7 +132,7 @@ export function InformationPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.28, ease: CINEMATIC_EASE }}
-              className="divide-y divide-white/[0.08]"
+              className="space-y-3 sm:space-y-4"
             >
               {visibleItems.length === 0 && (
                 <p className="py-10 text-center font-body text-sm text-[#A5A5A5]">
@@ -140,7 +140,7 @@ export function InformationPage() {
                 </p>
               )}
               {visibleItems.map((item) => (
-                <InformationItem key={item.id} item={item} />
+                <InformationCard key={item.id} item={item} />
               ))}
             </motion.div>
           </AnimatePresence>

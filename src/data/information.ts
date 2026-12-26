@@ -68,7 +68,14 @@ export const INFORMATION_CATEGORY_LIST: CategoryMeta[] = [
  *   summary: 'Rapat perwakilan kelas hari Jumat.',
  *   content: ['Paragraf pertama.', 'Paragraf kedua.'],
  *   isSample: false,
+ *   isImportant: true,          // opsional: jadi sorotan
+ *   image: '/assets/informasi/rapat.webp', // opsional: foto kecil
+ *   icon: 'rapat',              // opsional: dipakai bila tanpa foto
  * },
+ *
+ * PILIHAN icon: kalender, jam, lokasi, lonceng, pengumuman, penting, dokumen, rapat,
+ * anggota, bendera, pemilihan, bintang, sekolah, buku, kelulusan, piala, olahraga,
+ * musik, seni, kamera, ibadah, kesehatan, lingkungan, komputer, usaha.
  */
 export const INFORMATION_ITEMS: InformationItem[] = [
   {

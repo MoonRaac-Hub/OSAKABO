@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -10,6 +11,7 @@ import { INFORMATION_ITEMS } from '../data/information';
 import { PageTransition } from '../components/motion/PageTransition';
 import { BackLink } from '../components/ui/BackLink';
 import { CategoryBadge, StatusBadge } from '../components/ui/CategoryBadge';
+import { InformationThumb } from '../components/info/InformationThumb';
 import { NotFoundPage } from './NotFoundPage';
 import { formatDateID } from '../lib/content';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
@@ -17,6 +19,8 @@ import { useDocumentTitle } from '../lib/useDocumentTitle';
 export function InformationDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const item = INFORMATION_ITEMS.find((entry) => entry.slug === slug);
+
+  const [failedImage, setFailedImage] = useState<string | null>(null);
 
   useDocumentTitle(item?.title ?? 'Halaman tidak ditemukan');
 
@@ -31,6 +35,18 @@ export function InformationDetailPage() {
           <BackLink to="/informasi" label="Kembali ke Pusat Informasi" />
 
           <header className="mt-8 pb-2">
+            {item.image && failedImage !== item.image ? (
+              <img
+                src={item.image}
+                alt=""
+                width={1200}
+                height={675}
+                onError={() => setFailedImage(item.image ?? null)}
+                className="mb-6 aspect-video w-full rounded-2xl border border-white/10 object-cover"
+              />
+            ) : (
+              <InformationThumb item={{ ...item, image: undefined }} className="mb-5 h-16 w-16" />
+            )}
             <div className="flex flex-wrap items-center gap-2.5">
               <CategoryBadge category={item.category} />
               {item.status && <StatusBadge status={item.status} />}
