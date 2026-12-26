@@ -90,5 +90,7 @@ export const INFORMATION_ITEMS: InformationItem[] = [
     summary: 'Rapat anggota StarMain abad lalu.',
     content: ['Paragraf pertama.', 'Paragraf kedua.'],
     isSample: true,
+    isImportant: true, 
+    icon: 'komputer',
   },
 ];
