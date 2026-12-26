@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { Backdrop } from './Backdrop';
-import { DecorShapes } from './DecorShapes';
+import { Ribbon } from '../motion/Ribbon';
 import { BottomNavigation } from './BottomNavigation';
 import { useHideOnScroll } from '../../lib/useHideOnScroll';
 import { useSpotlight } from '../../lib/useSpotlight';
@@ -26,8 +26,8 @@ export function SiteLayout({ children }: SiteLayoutProps) {
       <Backdrop />
       <Header hidden={hidden} scrolled={scrolled} />
       <main id="konten" tabIndex={-1} className="relative z-[1] flex-1 min-w-0 focus:outline-none">
-        <DecorShapes />
         {children}
+        <Ribbon side="left" tone="apricot" />
       </main>
       <Footer />
       <BottomNavigation hidden={hidden} />

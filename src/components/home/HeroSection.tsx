@@ -19,11 +19,14 @@ export function HeroSection() {
     >
       <HeroEmbers />
 
-      {/* Refined curved geometric arc + minimal bottom-right warm accent ribbon */}
-      <motion.div
-        style={{ y: reduce ? 0 : artY }}
+      {/* Refined curved geometric arc, faded at the bottom by a mask that stays put */}
+      <div
         className="fade-bottom pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
         aria-hidden="true"
+      >
+      <motion.div
+        style={{ y: reduce ? 0 : artY }}
+        className="absolute inset-0"
       >
       <svg
         viewBox="0 0 1440 720"
@@ -32,11 +35,6 @@ export function HeroSection() {
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="heroRibbon" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#9A3400" stopOpacity="0.6" />
-            <stop offset="52%" stopColor="#FF690D" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#FF9A43" stopOpacity="0.55" />
-          </linearGradient>
           <linearGradient id="heroArc" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#F5F5F3" stopOpacity="0.22" />
             <stop offset="100%" stopColor="#F5F5F3" stopOpacity="0.03" />
@@ -48,19 +46,9 @@ export function HeroSection() {
           stroke="url(#heroArc)"
           strokeWidth="1"
         />
-        {/* Selective warm ribbon at bottom right edge */}
-        <path
-          d="M1125 720 C1210 615 1280 515 1375 495 C1410 488 1430 495 1440 505 L1440 720 Z"
-          fill="url(#heroRibbon)"
-          opacity="0.78"
-        />
-        <path
-          d="M1230 720 C1295 655 1355 595 1440 580 L1440 720 Z"
-          fill="#08090B"
-          fillOpacity="0.62"
-        />
       </svg>
       </motion.div>
+      </div>
 
       {/* Watermark Typography — WAJIB dipisah OSA / KABO, BUKAN OSAK / ABO */}
       <motion.div

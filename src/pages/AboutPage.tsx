@@ -10,6 +10,7 @@ import { AboutIntro } from '../components/about/AboutIntro';
 import { VisionMission } from '../components/about/VisionMission';
 import { OrganizationSwitcher } from '../components/about/OrganizationSwitcher';
 import { DivisionExplorer } from '../components/about/DivisionExplorer';
+import { Ribbon } from '../components/motion/Ribbon';
 import { ParallaxWord } from '../components/motion/ParallaxWord';
 import { CINEMATIC_EASE } from '../components/motion/motionConfig';
 
@@ -78,6 +79,7 @@ export function AboutPage() {
       </section>
 
       <AboutIntro />
+      <Ribbon side="right" tone="pink" />
       <VisionMission />
 
       <ParallaxWord text="KEPENGURUSAN" />
