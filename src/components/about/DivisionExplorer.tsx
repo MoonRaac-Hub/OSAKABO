@@ -74,7 +74,7 @@ export function DivisionExplorer({ departments, selectedId, onSelect, onBack }: 
               <h3
                 id={`judul-${selected.id}`}
                 tabIndex={-1}
-                className="mt-1 font-title text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#F5F5F3] focus:outline-none"
+                className="mt-1 font-title text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#F5F5F3] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF9A43]"
               >
                 {selected.name}
               </h3>

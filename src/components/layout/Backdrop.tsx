@@ -1,8 +1,8 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 /**
- * Satu latar untuk seluruh halaman: cahaya, garis lengkung, dan gelombang yang bergeser
- * dengan kecepatan berbeda saat digulir (parallax). Tidak ada garis pemisah antar bagian.
+ * Latar untuk seluruh halaman: cahaya hangat dan beberapa garis kecil berwarna pastel
+ * yang bergeser pelan saat digulir (parallax). Garis dibuat sedikit agar tidak ramai.
  */
 export function Backdrop() {
   const reduce = useReducedMotion();
@@ -11,8 +11,30 @@ export function Backdrop() {
   const rise = useTransform(scrollYProgress, [0, 1], ['18vh', '-55vh']);
   const low = useTransform(scrollYProgress, [0, 1], ['40vh', '-30vh']);
   const dots = useTransform(scrollYProgress, [0, 1], ['0px', '-160px']);
-  const waveFar = useTransform(scrollYProgress, [0, 1], ['0vh', '-16vh']);
-  const waveNear = useTransform(scrollYProgress, [0, 1], ['0vh', '-44vh']);
+  const lineA = useTransform(scrollYProgress, [0, 1], ['0vh', '-30vh']);
+  const lineB = useTransform(scrollYProgress, [0, 1], ['0vh', '-18vh']);
+  const lineC = useTransform(scrollYProgress, [0, 1], ['0vh', '-44vh']);
+
+  const lines = [
+    {
+      position: 'right-[-3%] top-[13%] w-[30vw] max-w-[320px]',
+      path: 'M8 120 C 70 18, 150 18, 186 92 S 272 150, 296 40',
+      color: '#F9B8A3',
+      y: lineA,
+    },
+    {
+      position: 'left-[-2%] top-[47%] w-[20vw] max-w-[220px]',
+      path: 'M4 150 L 214 26',
+      color: '#F7D3A6',
+      y: lineB,
+    },
+    {
+      position: 'right-[8%] top-[80%] w-[22vw] max-w-[240px]',
+      path: 'M10 140 Q 130 -24 250 140',
+      color: '#F4B9C9',
+      y: lineC,
+    },
+  ];
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
@@ -33,56 +55,22 @@ export function Backdrop() {
         className="glow absolute -left-[36vmax] top-[62vh] h-[66vmax] w-[66vmax] opacity-55"
       />
 
-      <motion.svg
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        style={{ y: reduce ? 0 : waveFar }}
-        className="absolute -inset-y-[12%] inset-x-0 h-[124%] w-full"
-      >
-        <defs>
-          <linearGradient id="bg-wave-fill" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor="#FF690D" stopOpacity="0" />
-            <stop offset="0.55" stopColor="#FF690D" stopOpacity="0.13" />
-            <stop offset="1" stopColor="#FF3B1F" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M-60 560 C 200 400, 430 700, 760 540 S 1250 330, 1500 480 L 1500 900 L -60 900 Z"
-          fill="url(#bg-wave-fill)"
-        />
-        <path
-          d="M-60 600 C 220 440, 460 720, 790 575 S 1270 380, 1500 520"
+      {lines.map((line) => (
+        <motion.svg
+          key={line.path}
+          viewBox="0 0 300 160"
           fill="none"
-          stroke="#FF690D"
-          strokeOpacity="0.32"
-          strokeWidth="1.2"
-          vectorEffect="non-scaling-stroke"
-        />
-      </motion.svg>
-
-      <motion.svg
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        style={{ y: reduce ? 0 : waveNear }}
-        className="absolute -inset-y-[12%] inset-x-0 h-[124%] w-full"
-      >
-        <path
-          d="M-60 240 C 300 120, 520 360, 860 220 S 1300 60, 1500 190"
-          fill="none"
-          stroke="#FF3B1F"
-          strokeOpacity="0.24"
-          strokeWidth="1.2"
-          vectorEffect="non-scaling-stroke"
-        />
-        <path
-          d="M-60 272 C 300 152, 530 392, 865 252 S 1305 92, 1500 222"
-          fill="none"
-          stroke="#FF690D"
-          strokeOpacity="0.16"
-          strokeWidth="1"
-          vectorEffect="non-scaling-stroke"
-        />
-      </motion.svg>
+          style={{ y: reduce ? 0 : line.y }}
+          className={`absolute aspect-[300/160] h-auto ${line.position}`}
+        >
+          <path
+            d={line.path}
+            stroke={line.color}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        </motion.svg>
+      ))}
     </div>
   );
 }
