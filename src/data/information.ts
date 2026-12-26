@@ -82,6 +82,6 @@ export const INFORMATION_ITEMS: InformationItem[] = [
     source: 'Admin komunitas Szerax',
     summary: 'Rapat anggota StarMain abad lalu.',
     content: ['Paragraf pertama.', 'Paragraf kedua.'],
-    isSample: false,
+    isSample: true,
   },
 ];
