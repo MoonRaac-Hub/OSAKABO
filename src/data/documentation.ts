@@ -61,6 +61,15 @@ const ALL_SLOTS: DocumentationActivity[] = Array.from(
       isPlaceholder: !data,
     };
   },
+ {
+      title: 'GEMILANG 2026',
+      date: '25 November 2025',
+      category: 'Kegiatan Sekolah', // atau 'Hari Besar', 'Keagamaan', 'Olahraga & Seni', 'Organisasi'
+      shortDescription: 'Gabungan acara peringatan hari guru nasional, Pemilihan ketua OSIS, dan Konkulikuler',
+      thumbnailUrl: '/assets/dokumentasi/kegiatan-01/cover.jpg',
+      photos: [{ url: '/assets/dokumentasi/kegiatan-01/01.jpg', caption: 'Keterangan' }],
+      driveUrl: 'https://drive.google.com/drive/folders/1nJ1ELJz2gLjFczFTAPkoj5jwJZyEeZrL',
+    },
 );
 
 /** Hanya kegiatan yang sudah diisi di KEGIATAN yang tampil di website. */
