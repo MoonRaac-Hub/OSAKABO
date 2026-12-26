@@ -71,15 +71,17 @@ export const INFORMATION_CATEGORY_LIST: CategoryMeta[] = [
  * },
  */
 export const INFORMATION_ITEMS: InformationItem[] = [
+  {
     id: 'info-2027-001',
     slug: 'peringatan-hari-besar',
     title: 'Peringatan hari besar',
     category: 'event-agenda',
     publishedAt: '2000-10-29',
-    eventDate: '1968-4-7',
-    status: 'Terlampau',
+    eventDate: '1968-04-07',
+    status: 'berlalu',
     source: 'Admin komunitas Szerax',
     summary: 'Rapat anggota StarMain abad lalu.',
     content: ['Paragraf pertama.', 'Paragraf kedua.'],
     isSample: false,
+  },
 ];
