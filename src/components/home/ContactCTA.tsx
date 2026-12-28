@@ -16,7 +16,7 @@ export function ContactCTA() {
           </p>
           <h2
             id="contact-cta-heading"
-            className="display-editorial text-[clamp(2rem,1rem+4.6vw,4.9rem)] text-[#F5F5F3]"
+            className="capitalize display-editorial text-[clamp(2rem,1rem+4.6vw,4.9rem)] text-[#F5F5F3]"
           >
             TERHUBUNG LEBIH ERAT BERSAMA{' '}
             <span className="text-fire">OSAKABO.</span>

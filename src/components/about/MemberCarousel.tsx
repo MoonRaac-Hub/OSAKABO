@@ -26,12 +26,21 @@ export function MemberCarousel({ members, label }: { members: MemberItem[]; labe
       const max = track.scrollWidth - track.clientWidth;
       const atEnd = track.scrollLeft >= max - 4;
       const distance = step();
-      setPosition({
+      const next = {
         index: Math.round(track.scrollLeft / distance),
         perView: Math.max(1, Math.round(track.clientWidth / distance)),
         scrollable: max > 4,
         atEnd,
-      });
+      };
+      // Gambar ulang kartu hanya bila posisi benar-benar berubah, bukan di setiap piksel geseran.
+      setPosition((prev) =>
+        prev.index === next.index &&
+        prev.perView === next.perView &&
+        prev.scrollable === next.scrollable &&
+        prev.atEnd === next.atEnd
+          ? prev
+          : next,
+      );
     };
     const observer = new ResizeObserver(update);
     observer.observe(track);
@@ -56,12 +65,12 @@ export function MemberCarousel({ members, label }: { members: MemberItem[]; labe
         {members.map((member, idx) => (
           <motion.li
             key={member.id}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, transform: 'scale(0.9)' }}
+            animate={{ opacity: 1, transform: 'scale(1)' }}
             transition={{ delay: 0.1 + idx * 0.05, duration: 0.4, ease: CINEMATIC_EASE }}
             className="spotlight group w-[calc((100%-0.75rem)/2)] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111316] sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-3.75rem)/6)]"
           >
-            <SilhouetteAvatar src={member.foto} alt={member.nama} slotIndex={idx} />
+            <SilhouetteAvatar src={member.foto} alt={member.nama} />
             <div className="p-3">
               <p className="font-title text-sm font-extrabold leading-snug text-[#F5F5F3]">
                 {member.nama}

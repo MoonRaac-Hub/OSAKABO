@@ -30,7 +30,7 @@ export function SectionHeading({
       </p>
       <Tag
         id={id}
-        className={`font-title font-extrabold tracking-[-0.03em] leading-[1.06] text-balance text-[#F5F5F3] ${
+        className={`capitalize font-title font-extrabold tracking-[-0.03em] leading-[1.06] text-balance text-[#F5F5F3] ${
           as === 'h1'
             ? 'text-[clamp(1.9rem,0.9rem+4.1vw,4.2rem)]'
             : 'text-[clamp(1.45rem,0.9rem+2.3vw,2.9rem)]'

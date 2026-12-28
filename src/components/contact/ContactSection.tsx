@@ -54,7 +54,7 @@ export function ContactSection() {
                   className="h-12 w-12 shrink-0 object-contain"
                 />
                 <div>
-                  <h2 className="font-title text-xl font-extrabold text-[#F5F5F3]">
+                  <h2 className="capitalize font-title text-xl font-extrabold text-[#F5F5F3]">
                     {SITE_CONFIG.fullName}
                   </h2>
                   <p className="font-body text-xs tracking-[0.16em] uppercase text-[#FF9A43]">

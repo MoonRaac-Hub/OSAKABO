@@ -41,7 +41,7 @@ export function AboutPreview() {
             </p>
             <h2
               id="about-preview-heading"
-              className="font-title text-[clamp(1.75rem,1rem+2.6vw,3.15rem)] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#F5F5F3]"
+              className="capitalize font-title text-[clamp(1.75rem,1rem+2.6vw,3.15rem)] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#F5F5F3]"
             >
               Mengenal
               <span className="block text-fire">

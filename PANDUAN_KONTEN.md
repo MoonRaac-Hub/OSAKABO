@@ -26,22 +26,24 @@ Seluruh data terpisah rapi dari tampilan di dalam folder `src/data/`:
    public/assets/pengurus/
    ```
    Contoh penamaan yang rapi: `osis-inti-01.jpg`, `sekbid-tik-01.jpg`, `komisi-a-01.jpg`.
-3. Buka `src/data/organization.ts`, cari divisi yang ingin diisi, lalu ganti pemanggilan `createSilhouetteSlots(...)` dengan array anggota asli:
+3. Buka `src/data/organization.ts`, cari divisinya, lalu pakai `isiSlot`:
 
 ```ts
-members: [
+members: isiSlot('sekbid-tik', 6, [   // 6 = jumlah kartu yang tampil
   {
-    id: 'osis-inti-01',
-    foto: '/assets/pengurus/osis-inti-01.jpg', // isi null jika belum ada foto
+    id: 'sekbid-tik-01',              // harus beda untuk tiap orang
+    foto: '/assets/pengurus/sekbid-tik-01.jpg', // isi null jika belum ada foto
     nama: 'Nama Lengkap',
     panggilan: 'Panggilan',
-    jabatan: 'Ketua OSIS',
+    jabatan: 'Koordinator',
     kelas: 'XI Jurusan 1',
     isPlaceholder: false,
   },
-  // Tambahkan anggota lain (bisa lebih atau kurang dari 6 orang)
-],
+]),
 ```
+
+- **Menambah atau mengurangi slot:** ubah angka `6`. Orang yang sudah diisi selalu tampil; sisanya siluet.
+- **Divisi yang belum diisi** tertulis `createSilhouetteSlots('...', 6)`. Angka `6` di situ juga jumlah slotnya.
 
 > **Catatan Privasi:** Cukup cantumkan **foto, nama, panggilan, jabatan, dan kelas**. Hindari mencantumkan nomor telepon pribadi, alamat rumah, NISN, atau data sensitif lainnya.
 

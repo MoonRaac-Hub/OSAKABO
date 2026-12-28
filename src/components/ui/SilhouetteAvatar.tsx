@@ -1,14 +1,13 @@
 interface SilhouetteAvatarProps {
   src: string | null;
   alt: string;
-  slotIndex?: number;
 }
 
 /**
  * Menampilkan foto pengurus asli jika tersedia, atau siluet hitam (bayang-bayangan)
  * yang bersih dan proporsional untuk slot yang belum terisi.
  */
-export function SilhouetteAvatar({ src, alt, slotIndex }: SilhouetteAvatarProps) {
+export function SilhouetteAvatar({ src, alt }: SilhouetteAvatarProps) {
   if (src) {
     return (
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#181A1F]">
@@ -16,6 +15,7 @@ export function SilhouetteAvatar({ src, alt, slotIndex }: SilhouetteAvatarProps)
           src={src}
           alt={alt}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>
@@ -44,20 +44,14 @@ export function SilhouetteAvatar({ src, alt, slotIndex }: SilhouetteAvatarProps)
         aria-hidden="true"
         preserveAspectRatio="xMidYMax meet"
       >
-        <defs>
-          <linearGradient id={`rim-${slotIndex ?? 0}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#08090B" />
-            <stop offset="100%" stopColor="#040506" />
-          </linearGradient>
-        </defs>
         {/* Head */}
-        <ellipse cx="120" cy="112" rx="40" ry="48" fill={`url(#rim-${slotIndex ?? 0})`} />
+        <ellipse cx="120" cy="112" rx="40" ry="48" fill="#06070A" />
         {/* Neck */}
-        <path d="M98 152 L142 152 L147 188 L93 188 Z" fill={`url(#rim-${slotIndex ?? 0})`} />
+        <path d="M98 152 L142 152 L147 188 L93 188 Z" fill="#06070A" />
         {/* Shoulders & torso */}
         <path
           d="M28 320 C30 250 56 202 93 184 L120 198 L147 184 C184 202 210 250 212 320 Z"
-          fill={`url(#rim-${slotIndex ?? 0})`}
+          fill="#06070A"
         />
       </svg>
       {/* Delicate bottom fade */}

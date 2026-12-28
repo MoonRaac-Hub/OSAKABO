@@ -31,6 +31,14 @@ export function createSilhouetteSlots(prefix: string, count = 6): MemberItem[] {
 }
 
 /**
+ * Mengisi satu divisi: tulis pengurus yang sudah ada, sisanya otomatis siluet.
+ * `total` = jumlah kartu yang tampil. Ubah angka itu untuk menambah atau mengurangi slot.
+ */
+export function isiSlot(prefix: string, total: number, terisi: MemberItem[]): MemberItem[] {
+  return [...terisi, ...createSilhouetteSlots(prefix, total).slice(terisi.length)];
+}
+
+/**
  * Struktur OSIS SMKN 2 Bojonegoro Periode 2026/2027:
  * 1 Pengurus Inti + 10 Sekbid (urutan dapat diubah bebas di array ini).
  */
@@ -44,7 +52,8 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     isCore: true,
     description:
       'Jajaran pimpinan inti yang mengoordinasikan seluruh program, administrasi, keuangan, dan sinergi antar-sekbid OSIS SMK Negeri 2 Bojonegoro.',
-    members: [
+    // Angka 6 = jumlah kartu. Tambah pengurus sebagai blok { ... }, di dalam kurung [ ].
+    members: isiSlot('osis-inti', 6, [
       {
         id: 'osis-inti-01',
         foto: null,
@@ -63,9 +72,7 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
         kelas: 'X TKJ 2',
         isPlaceholder: false,
       },
-      // Slot 02–06 tetap siluet sampai datanya diisi.
-      ...createSilhouetteSlots('osis-inti', 6).slice(1),
-    ],
+    ]),
   },
   {
     id: 'sekbid-keagamaan',

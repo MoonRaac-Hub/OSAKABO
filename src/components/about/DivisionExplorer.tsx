@@ -12,10 +12,17 @@ interface DivisionExplorerProps {
   onBack: () => void;
 }
 
+// `transform` utuh (bukan `x`) dijalankan langsung oleh GPU, tetap mulus walau HP sedang sibuk.
 const SLIDE = {
-  enter: (direction: number) => ({ x: direction > 0 ? '100%' : '-35%', opacity: 0 }),
-  center: { x: 0, opacity: 1 },
-  exit: (direction: number) => ({ x: direction > 0 ? '-35%' : '100%', opacity: 0 }),
+  enter: (direction: number) => ({
+    transform: direction > 0 ? 'translateX(100%)' : 'translateX(-35%)',
+    opacity: 0,
+  }),
+  center: { transform: 'translateX(0%)', opacity: 1 },
+  exit: (direction: number) => ({
+    transform: direction > 0 ? 'translateX(-35%)' : 'translateX(100%)',
+    opacity: 0,
+  }),
 };
 
 const caption = (dept: DepartmentItem) =>

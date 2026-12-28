@@ -31,7 +31,7 @@ export function AboutIntro() {
 
             <h2
               id="about-intro-heading"
-              className="font-title text-[clamp(1.75rem,3.4vw,2.6rem)] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#F5F5F3]"
+              className="capitalize font-title text-[clamp(1.75rem,3.4vw,2.6rem)] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#F5F5F3]"
             >
               Satu wadah untuk <span className="text-fire">berkarya</span> dan
               menyuarakan aspirasi.
