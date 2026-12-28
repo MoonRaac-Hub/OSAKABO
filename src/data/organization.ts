@@ -68,8 +68,44 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
         foto: null,
         nama: 'Meliana Putri Dwi Artanti',
         panggilan: 'Meli',
-        jabatan: 'Wakil Ketua OSIS',
+        jabatan: 'Wakil ketua OSIS',
         kelas: 'X TKJ 2',
+        isPlaceholder: false,
+      },
+      {
+        id: 'osis-inti-03',
+        foto: null,
+        nama: 'Gladys Ayu Wulandari',
+        panggilan: 'Gladys',
+        jabatan: 'Sekertaris OSIS 1',
+        kelas: 'XI TKJ 1',
+        isPlaceholder: false,
+      },
+      {
+        id: 'osis-inti-04',
+        foto: null,
+        nama: 'Asyfa Zahra Nesha Affandi',
+        panggilan: 'Nesha',
+        jabatan: 'Sekertaris OSIS 2',
+        kelas: 'X KI',
+        isPlaceholder: false,
+      },
+      {
+        id: 'osis-inti-05',
+        foto: null,
+        nama: 'Laili Batrotim Nafisa',
+        panggilan: 'Laili',
+        jabatan: 'Bendahara OSIS 1',
+        kelas: 'XI DPIB 1',
+        isPlaceholder: false,
+      },
+      {
+        id: 'osis-inti-06',
+        foto: null,
+        nama: 'Dimas Fajar Valentian',
+        panggilan: 'Dimas',
+        jabatan: 'Bendahara OSIS 2',
+        kelas: 'X GMT 2',
         isPlaceholder: false,
       },
     ]),
@@ -82,7 +118,17 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     group: 'OSIS',
     description:
       'Membina keimanan, ketakwaan, toleransi antarumat beragama, serta mendukung pelaksanaan kegiatan hari besar keagamaan di lingkungan sekolah.',
-    members: createSilhouetteSlots('sekbid-keagamaan', 6),
+   members: isiSlot('sie-keagamaan', 6, [
+      {
+        id: 'sie-keagamaan-01',
+        foto: null,
+        nama: 'M. Alan Nur fauzi',
+        panggilan: 'Alan',
+        jabatan: 'koor sie keagamaan',
+        kelas: 'XI TKJ 2',
+        isPlaceholder: false,
+      },
+    ]),
   },
   {
     id: 'sekbid-budi-pekerti',
@@ -92,7 +138,17 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     group: 'OSIS',
     description:
       'Menanamkan nilai etika, tata krama, kedisiplinan, empati, dan budaya saling menghargai dalam kehidupan sehari-hari warga sekolah.',
-    members: createSilhouetteSlots('sekbid-budi-pekerti', 6),
+    members: isiSlot('sie-bupet', 4, [
+      {
+        id: 'sie-bupet-01',
+        foto: null,
+        nama: 'Medina Farah Sauzan',
+        panggilan: 'Farah',
+        jabatan: 'Koor sie budi pekerti',
+        kelas: 'XI MEKA',
+        isPlaceholder: false,
+      },
+    ]),
   },
   {
     id: 'sekbid-wawasan-kebangsaan',
@@ -102,7 +158,17 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     group: 'OSIS',
     description:
       'Menumbuhkan semangat cinta tanah air, jiwa nasionalisme, kesiapsiagaan berorganisasi, dan keterlibatan dalam kegiatan peringatan kebangsaan.',
-    members: createSilhouetteSlots('sekbid-wawasan-kebangsaan', 6),
+    members: isiSlot('sie-wasbang', 6, [
+      {
+        id: 'sie-wasbang-01',
+        foto: null,
+        nama: 'Alfin Firqin Alfafa',
+        panggilan: 'Alfin',
+        jabatan: 'koor sie wawasan kebangsaan',
+        kelas: 'XI TKJ 1',
+        isPlaceholder: false,
+      },
+    ]),
   },
   {
     id: 'sekbid-olahraga-prestasi',
@@ -112,7 +178,17 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     group: 'OSIS',
     description:
       'Mewadahi bakat, minat, dan sportivitas siswa di bidang keolahragaan serta mendukung pengembangan potensi prestasi sekolah.',
-    members: createSilhouetteSlots('sekbid-olahraga-prestasi', 6),
+    members: isiSlot('sie-olahraga', 5, [
+      {
+        id: 'sie-olahraga-01',
+        foto: null,
+        nama: 'Achmad Fadli',
+        panggilan: 'Fadli',
+        jabatan: 'koor sie olahraga',
+        kelas: 'XI TKJ 1',
+        isPlaceholder: false,
+      },
+    ]),
   },
   {
     id: 'sekbid-komunikasi-bahasa',
@@ -122,17 +198,37 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     group: 'OSIS',
     description:
       'Mengembangkan kemampuan komunikasi, public speaking, literasi kebahasaan, dan kelancaran interaksi antar warga sekolah.',
-    members: createSilhouetteSlots('sekbid-komunikasi-bahasa', 6),
+    members: isiSlot('sie-komunikasi', 3, [
+      {
+        id: 'sie-komunikasi-01',
+        foto: null,
+        nama: 'Inayah Ramadhania',
+        panggilan: 'Inayah',
+        jabatan: 'koor sie komunikasi',
+        kelas: 'XI TKJ 1',
+        isPlaceholder: false,
+      },
+    ]),
   },
   {
-    id: 'sekbid-sastra',
+    id: 'sekbid-sastra-budaya',
     code: '06',
-    name: 'Sekbid Sastra',
-    shortName: 'Sastra',
+    name: 'Sekbid Sastra & Budaya',
+    shortName: 'Sastra & Budaya',
     group: 'OSIS',
     description:
       'Mendorong apresiasi karya sastra, kreativitas menulis, ekspresi literasi, dan ruang berkarya bagi siswa di bidang seni.',
-    members: createSilhouetteSlots('sekbid-sastra', 6),
+    members: isiSlot('sie-sastra', 5, [
+      {
+        id: 'sie-sastra-01',
+        foto: null,
+        nama: 'Ajeng Norma Prasetia',
+        panggilan: 'Ajeng',
+        jabatan: 'koor sie sastra',
+        kelas: 'XI DPIB 1',
+        isPlaceholder: false,
+      },
+    ]),
   },
   {
     id: 'sekbid-kewirausahaan',
@@ -142,7 +238,17 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     group: 'OSIS',
     description:
       'Menumbuhkan jiwa mandiri, kreativitas usaha, kemampuan kolaborasi ekonomi kreatif, dan keterampilan kewirausahaan siswa/i.',
-    members: createSilhouetteSlots('sekbid-kewirausahaan', 6),
+    members: isiSlot('sie-wirus', 5, [
+      {
+        id: 'sie-wirus-01',
+        foto: null,
+        nama: 'Luna Maysa Fidyani',
+        panggilan: 'Luna',
+        jabatan: 'koor sie wirausaha',
+        kelas: 'XI KI',
+        isPlaceholder: false,
+      },
+    ]),
   },
   {
     id: 'sekbid-kesehatan',
@@ -152,7 +258,17 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     group: 'OSIS',
     description:
       'Mendukung kesadaran hidup bersih dan sehat, kesiapsiagaan pertolongan pertama, serta kepedulian terhadap kesehatan jasmani warga sekolah.',
-    members: createSilhouetteSlots('sekbid-kesehatan', 6),
+    members: isiSlot('sie-kesehatan', 3, [
+      {
+        id: 'sie-kesehatan-01',
+        foto: null,
+        nama: 'Viky Abimayu Putra',
+        panggilan: 'Viky',
+        jabatan: 'koor sie kesehatan',
+        kelas: 'X TKP 2',
+        isPlaceholder: false,
+      },
+    ]),
   },
   {
     id: 'sekbid-lingkungan-hidup',
@@ -162,7 +278,17 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     group: 'OSIS',
     description:
       'Menggerakkan kepedulian terhadap kebersihan, penghijauan, pengelolaan lingkungan, dan budaya sekolah yang asri serta berkelanjutan.',
-    members: createSilhouetteSlots('sekbid-lingkungan-hidup', 6),
+    members: isiSlot('sie-lingdup', 7, [
+      {
+        id: 'sie-lingdup-01',
+        foto: null,
+        nama: 'Ryke Atmarita',
+        panggilan: 'Ryke',
+        jabatan: 'koor sie lingkungan hidup',
+        kelas: 'XI DPIB 2',
+        isPlaceholder: false,
+      },
+    ]),
   },
   {
     id: 'sekbid-tik',
@@ -172,7 +298,17 @@ export const OSIS_DEPARTMENTS: DepartmentItem[] = [
     group: 'OSIS',
     description:
       'Mengelola publikasi digital, dokumentasi kreatif, pengembangan media informasi, dan pemanfaatan teknologi untuk mendukung aktivitas organisasi.',
-    members: createSilhouetteSlots('sekbid-tik', 6),
+    members: isiSlot('sie-tik', 5, [
+      {
+        id: 'sie-tik-01',
+        foto: null,
+        nama: 'M. Baraka Rodian Nizae',
+        panggilan: 'Baraka',
+        jabatan: 'koor sie TIK',
+        kelas: 'XI TKJ 1',
+        isPlaceholder: false,
+      },
+    ]),
   },
 ];
 
